@@ -1,0 +1,36 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.venv/
+venv/
+.pytest_cache/
+
+# Environment & secrets
+.env
+*.env.local
+
+# Local SQLite runtime database files
+database/*.db
+database/*.db-wal
+database/*.db-shm
+backend/database/
+
+# Node / Frontend build artifacts
+frontend/node_modules/
+frontend/dist/
+npm-debug.log*
+
+# Generated ML artifacts (reproducible via `python -m ml_engine.train_pipeline`)
+artifacts/models/*.joblib
+
+# Uploaded temp datasets (keep sample_telemetry.csv)
+datasets/synthetic_*.csv
+datasets/20*.csv
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
