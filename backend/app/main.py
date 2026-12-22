@@ -29,6 +29,7 @@ from backend.app.routers import (
     settings as settings_router,
     telemetry,
     url_analyzer,
+    websites,
 )
 from backend.app.services.bootstrap import bootstrap_database
 from backend.app.services.telemetry_loop import runtime, telemetry_background_loop
@@ -89,6 +90,7 @@ for router in [
     url_analyzer.router,
     sentinel.router,
     resolve.router,
+    websites.router,
 ]:
     app.include_router(router, prefix=settings.API_PREFIX)
 

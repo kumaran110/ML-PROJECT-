@@ -415,3 +415,68 @@ class ResolveVerificationRun(Base):
     verified_at = Column(DateTime(timezone=True), default=utcnow, index=True)
 
     assessment = relationship("ResolveAssessment")
+
+
+class PasswordResetToken(Base):
+    __tablename__ = "password_reset_tokens"
+
+    id = Column(Integer, primary_key=True, index=True)
+    user_id = Column(Integer, ForeignKey("users.id", ondelete="CASCADE"), nullable=False, index=True)
+    token_hash = Column(String(128), unique=True, nullable=False, index=True)
+    expires_at = Column(DateTime(timezone=True), nullable=False)
+    used_at = Column(DateTime(timezone=True), nullable=True)
+    created_at = Column(DateTime(timezone=True), default=utcnow)
+
+
+class DomainVerification(Base):
+    __tablename__ = "domain_verifications"
+
+    id = Column(Integer, primary_key=True, index=True)
+    site_id = Column(Integer, ForeignKey("monitored_sites.id", ondelete="CASCADE"), nullable=False, unique=True)
+    domain = Column(String(255), nullable=False, index=True)
+    txt_record_name = Column(String(255), nullable=False)
+    txt_record_value = Column(String(255), nullable=False)
+    status = Column(String(30), default="pending")
+    verified_at = Column(DateTime(timezone=True), nullable=True)
+    created_at = Column(DateTime(timezone=True), default=utcnow)
+
+    site = relationship("MonitoredSite")
+
+
+class IntegrationConfig(Base):
+    __tablename__ = "integration_configs"
+
+    id = Column(Integer, primary_key=True, index=True)
+    provider = Column(String(60), unique=True, nullable=False, index=True)
+    name = Column(String(120), nullable=False)
+    category = Column(String(60), default="observability")
+    is_enabled = Column(Boolean, default=False)
+    config_json = Column(JSON, default=dict)
+    status = Column(String(30), default="not_configured")
+    updated_at = Column(DateTime(timezone=True), default=utcnow)
+
+
+class NotificationItem(Base):
+    __tablename__ = "notifications"
+
+    id = Column(Integer, primary_key=True, index=True)
+    user_id = Column(Integer, ForeignKey("users.id", ondelete="CASCADE"), nullable=True, index=True)
+    title = Column(String(200), nullable=False)
+    message = Column(Text, default="")
+    severity = Column(String(20), default="info")
+    category = Column(String(40), default="system")
+    link_path = Column(String(160), default="/app")
+    is_read = Column(Boolean, default=False, index=True)
+    created_at = Column(DateTime(timezone=True), default=utcnow, index=True)
+
+
+class ContactInquiry(Base):
+    __tablename__ = "contact_inquiries"
+
+    id = Column(Integer, primary_key=True, index=True)
+    full_name = Column(String(150), nullable=False)
+    email = Column(String(255), nullable=False)
+    company = Column(String(150), default="")
+    subject = Column(String(200), default="Platform Inquiry")
+    message = Column(Text, nullable=False)
+    created_at = Column(DateTime(timezone=True), default=utcnow)

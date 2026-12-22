@@ -54,32 +54,32 @@ import { useApp } from '../contexts/AppContext';
 import { EmptyState, MetricCard, SectionHeader, StatusBadge, formatRelativeTime } from '../components/ui';
 
 const WebNode: React.FC<{ data: any }> = ({ data }) => {
-  const color = data.health === 'critical' ? '#F06472' : data.health === 'degraded' ? '#F5B942' : '#20C997';
+  const color = data.health === 'critical' ? '#D84B53' : data.health === 'degraded' ? '#D99124' : '#17865B';
   const badgeColor =
     data.kind === 'origin'
-      ? '#35C6F4'
+      ? '#1759B6'
       : data.kind === 'security'
-      ? '#8B7CFF'
+      ? '#1759B6'
       : data.kind === 'api'
-      ? '#20C997'
+      ? '#17865B'
       : data.kind === 'external'
-      ? '#F5B942'
-      : '#91A0B7';
+      ? '#D99124'
+      : '#66758A';
   return (
     <div
-      className="min-w-[162px] max-w-[205px] rounded-xl bg-[#121C2D] px-3 py-2 shadow-xl"
+      className="min-w-[162px] max-w-[205px] rounded-xl bg-[#FFFFFF] px-3 py-2 shadow-xl"
       style={{ border: `1.5px solid ${color}88` }}
     >
-      <Handle type="target" position={Position.Top} className="!bg-[#35C6F4] !w-2 !h-2 !border-0" />
+      <Handle type="target" position={Position.Top} className="!bg-[#1759B6] !w-2 !h-2 !border-0" />
       <div className="flex items-center justify-between gap-2">
         <span className="h-2 w-2 rounded-full shrink-0" style={{ backgroundColor: color }} />
-        <span className="text-[11px] font-semibold text-[#F3F6FC] truncate flex-1">{data.name}</span>
-        <span className="rounded px-1 py-0.5 font-mono text-[8px] uppercase bg-[#0D1422]" style={{ color: badgeColor }}>
+        <span className="text-[11px] font-semibold text-[#102746] truncate flex-1">{data.name}</span>
+        <span className="rounded px-1 py-0.5 font-mono text-[8px] uppercase bg-[#F6F8FB]" style={{ color: badgeColor }}>
           {data.kind}
         </span>
       </div>
-      <div className="mt-1.5 font-mono text-[10px] text-[#91A0B7] truncate">{data.metric}</div>
-      <Handle type="source" position={Position.Bottom} className="!bg-[#8B7CFF] !w-2 !h-2 !border-0" />
+      <div className="mt-1.5 font-mono text-[10px] text-[#66758A] truncate">{data.metric}</div>
+      <Handle type="source" position={Position.Bottom} className="!bg-[#1759B6] !w-2 !h-2 !border-0" />
     </div>
   );
 };
@@ -362,10 +362,10 @@ export const UrlAnalyzerPage: React.FC = () => {
     target: e.target,
     animated: Boolean(e.incident),
     label: e.label,
-    labelStyle: { fill: '#91A0B7', fontSize: 9, fontFamily: 'JetBrains Mono' },
-    labelBgStyle: { fill: '#080D18', fillOpacity: 0.85 },
-    markerEnd: { type: MarkerType.ArrowClosed, color: e.incident ? '#F06472' : '#35C6F4', width: 13, height: 13 },
-    style: { stroke: e.incident ? '#F06472' : 'rgba(53,198,244,0.4)', strokeWidth: e.incident ? 2.2 : 1.4 },
+    labelStyle: { fill: '#66758A', fontSize: 9, fontFamily: 'JetBrains Mono' },
+    labelBgStyle: { fill: '#F6F8FB', fillOpacity: 0.85 },
+    markerEnd: { type: MarkerType.ArrowClosed, color: e.incident ? '#D84B53' : '#1759B6', width: 13, height: 13 },
+    style: { stroke: e.incident ? '#D84B53' : 'rgba(53,198,244,0.4)', strokeWidth: e.incident ? 2.2 : 1.4 },
   }));
 
   // Combined live telemetry + 30m forecast series
@@ -385,11 +385,11 @@ export const UrlAnalyzerPage: React.FC = () => {
   ];
 
   const timingData = [
-    { name: 'DNS', ms: report?.dns?.dns_time_ms ?? 0, color: '#20C997' },
-    ...(report?.tls?.handshake_ms ? [{ name: 'TLS', ms: report.tls.handshake_ms, color: '#8B7CFF' }] : []),
-    { name: 'Origin Avg', ms: report?.latency_ms ?? 0, color: '#35C6F4' },
-    { name: 'Origin P95', ms: report?.p95_latency_ms ?? report?.latency_ms ?? 0, color: '#F5B942' },
-    { name: 'Mean Asset', ms: report?.avg_resource_latency_ms ?? 0, color: '#F06472' },
+    { name: 'DNS', ms: report?.dns?.dns_time_ms ?? 0, color: '#17865B' },
+    ...(report?.tls?.handshake_ms ? [{ name: 'TLS', ms: report.tls.handshake_ms, color: '#1759B6' }] : []),
+    { name: 'Origin Avg', ms: report?.latency_ms ?? 0, color: '#1759B6' },
+    { name: 'Origin P95', ms: report?.p95_latency_ms ?? report?.latency_ms ?? 0, color: '#D99124' },
+    { name: 'Mean Asset', ms: report?.avg_resource_latency_ms ?? 0, color: '#D84B53' },
   ];
 
   return (
@@ -401,7 +401,7 @@ export const UrlAnalyzerPage: React.FC = () => {
         actions={
           <span
             className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] font-medium ${
-              wsConnected ? 'border-[#20C997]/30 bg-[#20C997]/10 text-[#20C997]' : 'border-[#91A0B7]/25 bg-[#182438] text-[#91A0B7]'
+              wsConnected ? 'border-[#17865B]/30 bg-[#17865B]/10 text-[#17865B]' : 'border-[#66758A]/25 bg-[#EAF2FC] text-[#66758A]'
             }`}
           >
             {wsConnected ? <Wifi className="h-3.5 w-3.5" /> : <WifiOff className="h-3.5 w-3.5" />}
@@ -419,14 +419,14 @@ export const UrlAnalyzerPage: React.FC = () => {
           }}
           className="flex flex-col gap-3 xl:flex-row xl:items-center"
         >
-          <div className="flex flex-1 items-center gap-3 rounded-lg border border-[#94A3B8]/20 bg-[#0B111B] px-4 py-2.5 focus-within:border-[#38BDF8]">
-            <Globe className="h-4 w-4 shrink-0 text-[#94A3B8]" />
+          <div className="flex flex-1 items-center gap-3 rounded-lg border border-[#66758A]/20 bg-[#F6F8FB] px-4 py-2.5 focus-within:border-[#1759B6]">
+            <Globe className="h-4 w-4 shrink-0 text-[#66758A]" />
             <input
               type="text"
               value={urlInput}
               onChange={(e) => setUrlInput(e.target.value)}
               placeholder="Paste any website URL (e.g. https://your-site.com) to analyze, monitor & predict live..."
-              className="flex-1 bg-transparent text-sm text-[#F1F5F9] placeholder:text-[#64748B] focus:outline-none font-mono"
+              className="flex-1 bg-transparent text-sm text-[#102746] placeholder:text-[#66758A] focus:outline-none font-mono"
             />
           </div>
 
@@ -434,7 +434,7 @@ export const UrlAnalyzerPage: React.FC = () => {
             <select
               value={mode}
               onChange={(e) => setMode(e.target.value as 'full' | 'quick')}
-              className="rounded-lg border border-[#94A3B8]/20 bg-[#0B111B] px-3 py-2.5 text-xs text-[#F1F5F9]"
+              className="rounded-lg border border-[#66758A]/20 bg-[#F6F8FB] px-3 py-2.5 text-xs text-[#102746]"
             >
               <option value="full">Deep Full Crawl</option>
               <option value="quick">Fast Scan</option>
@@ -442,7 +442,7 @@ export const UrlAnalyzerPage: React.FC = () => {
             <select
               value={pollInterval}
               onChange={(e) => setPollInterval(Number(e.target.value))}
-              className="rounded-lg border border-[#94A3B8]/20 bg-[#0B111B] px-3 py-2.5 text-xs text-[#F1F5F9]"
+              className="rounded-lg border border-[#66758A]/20 bg-[#F6F8FB] px-3 py-2.5 text-xs text-[#102746]"
             >
               <option value={10}>Poll 10s</option>
               <option value={20}>Poll 20s</option>
@@ -452,7 +452,7 @@ export const UrlAnalyzerPage: React.FC = () => {
             <button
               type="submit"
               disabled={scanning}
-              className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#38BDF8] px-5 py-2.5 text-xs font-semibold text-[#0B111B] hover:bg-[#7DD3FC] disabled:opacity-60 whitespace-nowrap"
+              className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#1759B6] px-5 py-2.5 text-xs font-semibold text-white hover:bg-[#104592] disabled:opacity-60 whitespace-nowrap"
             >
               {scanning ? (
                 <>
@@ -468,20 +468,20 @@ export const UrlAnalyzerPage: React.FC = () => {
         </form>
 
         {error && (
-          <div className="mt-3 rounded-lg border border-[#F87171]/30 bg-[#2B171B] px-4 py-2 text-xs text-[#F87171]">
+          <div className="mt-3 rounded-lg border border-[#D84B53]/30 bg-[#2B171B] px-4 py-2 text-xs text-[#D84B53]">
             {error}
           </div>
         )}
 
         {scanning && (
-          <div className="mt-4 rounded-lg border border-[#94A3B8]/15 bg-[#0B111B] p-3.5">
-            <div className="flex items-center gap-2.5 text-xs font-medium text-[#CBD5E1]">
-              <Loader2 className="h-4 w-4 animate-spin text-[#38BDF8]" />
+          <div className="mt-4 rounded-lg border border-[#66758A]/15 bg-[#F6F8FB] p-3.5">
+            <div className="flex items-center gap-2.5 text-xs font-medium text-[#334155]">
+              <Loader2 className="h-4 w-4 animate-spin text-[#1759B6]" />
               <span>{SCAN_STAGES[stageIdx]}</span>
             </div>
-            <div className="mt-2.5 h-1.5 w-full overflow-hidden rounded-full bg-[#1A2538]">
+            <div className="mt-2.5 h-1.5 w-full overflow-hidden rounded-full bg-[#EAF2FC]">
               <div
-                className="h-full rounded-full bg-[#38BDF8] transition-all duration-700"
+                className="h-full rounded-full bg-[#1759B6] transition-all duration-700"
                 style={{ width: `${((stageIdx + 1) / SCAN_STAGES.length) * 100}%` }}
               />
             </div>
@@ -494,14 +494,14 @@ export const UrlAnalyzerPage: React.FC = () => {
         {/* Tracked Real Websites Sidebar */}
         <div className="lg:col-span-3">
           <div className="panel overflow-hidden">
-            <div className="flex items-center justify-between border-b border-[#91A0B7]/10 px-4 py-3 text-sm font-semibold text-[#F3F6FC]">
+            <div className="flex items-center justify-between border-b border-[#66758A]/10 px-4 py-3 text-sm font-semibold text-[#102746]">
               <span className="flex items-center gap-2">
-                <Activity className="h-4 w-4 text-[#20C997]" /> Live Sites ({sites.length})
+                <Activity className="h-4 w-4 text-[#17865B]" /> Live Sites ({sites.length})
               </span>
             </div>
-            <div className="divide-y divide-[#91A0B7]/10 max-h-[640px] overflow-y-auto">
+            <div className="divide-y divide-[#66758A]/10 max-h-[640px] overflow-y-auto">
               {sites.length === 0 && (
-                <div className="p-5 text-center text-xs text-[#91A0B7]">
+                <div className="p-5 text-center text-xs text-[#66758A]">
                   Paste your first URL above to start real-time monitoring, predictions &amp; solutions.
                 </div>
               )}
@@ -510,27 +510,27 @@ export const UrlAnalyzerPage: React.FC = () => {
                   key={s.id}
                   onClick={() => openSiteLive(s.id)}
                   className={`cursor-pointer p-3.5 transition-colors ${
-                    selectedSiteId === s.id ? 'bg-[#182438]' : 'hover:bg-[#182438]/45'
+                    selectedSiteId === s.id ? 'bg-[#EAF2FC]' : 'hover:bg-[#EAF2FC]/45'
                   }`}
                 >
                   <div className="flex items-start justify-between gap-2">
                     <div className="min-w-0">
                       <div className="flex items-center gap-1.5">
-                        <span className={`h-1.5 w-1.5 rounded-full shrink-0 ${s.is_active ? 'bg-[#20C997] animate-pulse' : 'bg-[#91A0B7]'}`} />
-                        <span className="font-mono text-xs font-semibold text-[#F3F6FC] truncate">{s.host}</span>
+                        <span className={`h-1.5 w-1.5 rounded-full shrink-0 ${s.is_active ? 'bg-[#17865B] animate-pulse' : 'bg-[#66758A]'}`} />
+                        <span className="font-mono text-xs font-semibold text-[#102746] truncate">{s.host}</span>
                       </div>
                     </div>
                     <div className="flex items-center gap-1 shrink-0">
                       <button
                         onClick={(e) => handleToggleMonitor(s, e)}
-                        className="p-1 text-[#91A0B7] hover:text-[#35C6F4]"
+                        className="p-1 text-[#66758A] hover:text-[#1759B6]"
                         title={s.is_active ? 'Pause polling' : 'Resume polling'}
                       >
                         {s.is_active ? <Pause className="h-3 w-3" /> : <Play className="h-3 w-3" />}
                       </button>
                       <button
                         onClick={(e) => handleDeleteSite(s.id, e)}
-                        className="p-1 text-[#91A0B7] hover:text-[#F06472]"
+                        className="p-1 text-[#66758A] hover:text-[#D84B53]"
                         title="Remove site"
                       >
                         <Trash2 className="h-3 w-3" />
@@ -539,9 +539,9 @@ export const UrlAnalyzerPage: React.FC = () => {
                   </div>
                   <div className="mt-1.5 flex items-center justify-between gap-2">
                     <StatusBadge value={s.status} />
-                    <span className="font-mono text-xs text-[#35C6F4]">{s.latest_latency_ms ?? 0}ms</span>
+                    <span className="font-mono text-xs text-[#1759B6]">{s.latest_latency_ms ?? 0}ms</span>
                   </div>
-                  <div className="mt-1.5 flex items-center justify-between font-mono text-[10px] text-[#91A0B7]">
+                  <div className="mt-1.5 flex items-center justify-between font-mono text-[10px] text-[#66758A]">
                     <span>Health {s.health_score} · {s.security_grade}</span>
                     <span className="flex items-center gap-1">
                       <Clock className="h-2.5 w-2.5" /> {formatRelativeTime(s.last_checked_at)}
@@ -559,7 +559,7 @@ export const UrlAnalyzerPage: React.FC = () => {
             <EmptyState
               title="Ready for real-time web intelligence"
               description="Paste any public website URL above. CASCADEIQ AI probes live DNS, TLS, latency, sub-pages, assets, and APIs, streams continuous updates, predicts failures with ML, and generates copyable fixes."
-              icon={<Globe className="h-8 w-8 text-[#35C6F4]" />}
+              icon={<Globe className="h-8 w-8 text-[#1759B6]" />}
             />
           )}
 
@@ -569,18 +569,18 @@ export const UrlAnalyzerPage: React.FC = () => {
               <div className="panel p-4 flex flex-wrap items-center justify-between gap-3">
                 <div className="min-w-0">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="font-mono text-sm font-semibold text-[#F3F6FC] truncate">{report.host}</span>
+                    <span className="font-mono text-sm font-semibold text-[#102746] truncate">{report.host}</span>
                     <StatusBadge value={activeSite?.status || report.status} />
-                    <span className="rounded bg-[#182438] px-2 py-0.5 font-mono text-[10px] text-[#35C6F4]">
+                    <span className="rounded bg-[#EAF2FC] px-2 py-0.5 font-mono text-[10px] text-[#1759B6]">
                       HTTP {activeSite?.latest_http_status ?? report.http_status}
                     </span>
-                    <span className="rounded bg-[#20C997]/12 px-2 py-0.5 font-mono text-[10px] text-[#20C997]">
+                    <span className="rounded bg-[#17865B]/12 px-2 py-0.5 font-mono text-[10px] text-[#17865B]">
                       {samples.length} live probes
                     </span>
                   </div>
-                  <div className="mt-1 flex items-center gap-2 text-xs text-[#91A0B7] truncate">
+                  <div className="mt-1 flex items-center gap-2 text-xs text-[#66758A] truncate">
                     <span className="truncate font-mono text-[11px]">{report.final_url}</span>
-                    <a href={report.final_url} target="_blank" rel="noreferrer" className="inline-flex items-center gap-0.5 text-[#35C6F4] hover:underline shrink-0">
+                    <a href={report.final_url} target="_blank" rel="noreferrer" className="inline-flex items-center gap-0.5 text-[#1759B6] hover:underline shrink-0">
                       Open <ExternalLink className="h-3 w-3" />
                     </a>
                   </div>
@@ -589,20 +589,20 @@ export const UrlAnalyzerPage: React.FC = () => {
                   <button
                     onClick={handleProbeNow}
                     disabled={probing}
-                    className="inline-flex items-center gap-1.5 rounded-lg border border-[#35C6F4]/35 bg-[#35C6F4]/10 px-3 py-1.5 text-xs font-medium text-[#35C6F4] hover:bg-[#35C6F4]/20 disabled:opacity-60"
+                    className="inline-flex items-center gap-1.5 rounded-lg border border-[#1759B6]/35 bg-[#1759B6]/10 px-3 py-1.5 text-xs font-medium text-[#1759B6] hover:bg-[#1759B6]/20 disabled:opacity-60"
                   >
                     <RefreshCw className={`h-3.5 w-3.5 ${probing ? 'animate-spin' : ''}`} /> Probe Now
                   </button>
                   <button
                     onClick={() => runScan(report.url)}
                     disabled={scanning}
-                    className="inline-flex items-center gap-1.5 rounded-lg border border-[#8B7CFF]/35 bg-[#8B7CFF]/12 px-3 py-1.5 text-xs font-medium text-[#8B7CFF] hover:bg-[#8B7CFF]/20"
+                    className="inline-flex items-center gap-1.5 rounded-lg border border-[#1759B6]/35 bg-[#1759B6]/12 px-3 py-1.5 text-xs font-medium text-[#1759B6] hover:bg-[#1759B6]/20"
                   >
                     Full Re-Scan
                   </button>
                   <button
                     onClick={handleExportCsv}
-                    className="inline-flex items-center gap-1.5 rounded-lg border border-[#91A0B7]/25 bg-[#182438] px-3 py-1.5 text-xs font-medium text-[#F3F6FC] hover:border-[#35C6F4]/40"
+                    className="inline-flex items-center gap-1.5 rounded-lg border border-[#66758A]/25 bg-[#EAF2FC] px-3 py-1.5 text-xs font-medium text-[#102746] hover:border-[#1759B6]/40"
                   >
                     <Download className="h-3.5 w-3.5" /> Export CSV
                   </button>
@@ -639,7 +639,7 @@ export const UrlAnalyzerPage: React.FC = () => {
               </div>
 
               {/* Workspace Tabs — clean underline navigation */}
-              <div className="flex flex-wrap gap-6 border-b border-[#94A3B8]/14">
+              <div className="flex flex-wrap gap-6 border-b border-[#66758A]/14">
                 {[
                   { id: 'predictions', label: 'Telemetry & Predictions' },
                   { id: 'solutions', label: `Solutions (${report.findings?.length || 0})` },
@@ -653,8 +653,8 @@ export const UrlAnalyzerPage: React.FC = () => {
                     onClick={() => setActiveTab(tab.id as any)}
                     className={`border-b-2 pb-3 text-sm font-medium transition-colors ${
                       activeTab === tab.id
-                        ? 'border-[#38BDF8] text-[#F1F5F9]'
-                        : 'border-transparent text-[#94A3B8] hover:text-[#F1F5F9]'
+                        ? 'border-[#1759B6] text-[#102746]'
+                        : 'border-transparent text-[#66758A] hover:text-[#102746]'
                     }`}
                   >
                     {tab.label}
@@ -668,8 +668,8 @@ export const UrlAnalyzerPage: React.FC = () => {
                   <div className="panel p-5">
                     <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
                       <div>
-                        <h3 className="text-sm font-semibold text-[#F3F6FC]">Real-Time Latency Stream &amp; 30-Minute Forecast</h3>
-                        <p className="text-xs text-[#91A0B7]">Solid cyan = live HTTP probes · Dashed violet = autoregressive Ridge prediction + 90% upper bound</p>
+                        <h3 className="text-sm font-semibold text-[#102746]">Real-Time Latency Stream &amp; 30-Minute Forecast</h3>
+                        <p className="text-xs text-[#66758A]">Solid cyan = live HTTP probes · Dashed violet = autoregressive Ridge prediction + 90% upper bound</p>
                       </div>
                       <StatusBadge value={ml.trend === 'degrading' ? 'high' : 'healthy'} />
                     </div>
@@ -677,12 +677,12 @@ export const UrlAnalyzerPage: React.FC = () => {
                       <ResponsiveContainer width="100%" height="100%">
                         <AreaChart data={liveAndForecast}>
                           <CartesianGrid strokeDasharray="3 3" stroke="rgba(145,160,183,0.08)" />
-                          <XAxis dataKey="time" stroke="#91A0B7" fontSize={10} />
-                          <YAxis stroke="#91A0B7" fontSize={10} />
-                          <Tooltip contentStyle={{ backgroundColor: '#182438', border: '1px solid rgba(145,160,183,0.2)', borderRadius: 8, fontSize: 12 }} />
-                          <Area type="monotone" dataKey="observed" name="Live Latency (ms)" stroke="#35C6F4" fill="#35C6F4" fillOpacity={0.18} strokeWidth={2.2} />
-                          <Area type="monotone" dataKey="upper" name="Upper 90%" stroke="#8B7CFF" fill="#8B7CFF" fillOpacity={0.1} strokeDasharray="3 3" strokeWidth={1} />
-                          <Area type="monotone" dataKey="forecast" name="Predicted (ms)" stroke="#8B7CFF" fill="transparent" strokeWidth={2.2} strokeDasharray="5 3" />
+                          <XAxis dataKey="time" stroke="#66758A" fontSize={10} />
+                          <YAxis stroke="#66758A" fontSize={10} />
+                          <Tooltip contentStyle={{ backgroundColor: '#EAF2FC', border: '1px solid rgba(145,160,183,0.2)', borderRadius: 8, fontSize: 12 }} />
+                          <Area type="monotone" dataKey="observed" name="Live Latency (ms)" stroke="#1759B6" fill="#1759B6" fillOpacity={0.18} strokeWidth={2.2} />
+                          <Area type="monotone" dataKey="upper" name="Upper 90%" stroke="#1759B6" fill="#1759B6" fillOpacity={0.1} strokeDasharray="3 3" strokeWidth={1} />
+                          <Area type="monotone" dataKey="forecast" name="Predicted (ms)" stroke="#1759B6" fill="transparent" strokeWidth={2.2} strokeDasharray="5 3" />
                         </AreaChart>
                       </ResponsiveContainer>
                     </div>
@@ -691,29 +691,29 @@ export const UrlAnalyzerPage: React.FC = () => {
                   {/* ML Models Breakdown + Timing Breakdown */}
                   <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
                     <div className="panel p-5">
-                      <h3 className="text-sm font-semibold text-[#F3F6FC] mb-1">Real ML Risk Inference</h3>
-                      <p className="text-xs text-[#91A0B7] mb-3">
-                        Active models: <span className="font-mono text-[#35C6F4]">{ml.anomaly_model}</span> &amp; <span className="font-mono text-[#8B7CFF]">{ml.predictor_model}</span>
+                      <h3 className="text-sm font-semibold text-[#102746] mb-1">Real ML Risk Inference</h3>
+                      <p className="text-xs text-[#66758A] mb-3">
+                        Active models: <span className="font-mono text-[#1759B6]">{ml.anomaly_model}</span> &amp; <span className="font-mono text-[#1759B6]">{ml.predictor_model}</span>
                       </p>
                       <div className="grid grid-cols-2 gap-3 mb-4">
-                        <div className="rounded-lg bg-[#0D1422] p-3">
-                          <div className="text-[10px] uppercase text-[#91A0B7]">Anomaly Score (IF)</div>
-                          <div className="mt-1 font-mono text-2xl font-bold text-[#35C6F4]">
+                        <div className="rounded-lg bg-[#F6F8FB] p-3">
+                          <div className="text-[10px] uppercase text-[#66758A]">Anomaly Score (IF)</div>
+                          <div className="mt-1 font-mono text-2xl font-bold text-[#1759B6]">
                             {Number(activeSite?.anomaly_score ?? ml.anomaly_score ?? 0).toFixed(3)}
                           </div>
                         </div>
-                        <div className="rounded-lg bg-[#0D1422] p-3">
-                          <div className="text-[10px] uppercase text-[#91A0B7]">Failure Prob (XGB)</div>
-                          <div className="mt-1 font-mono text-2xl font-bold text-[#8B7CFF]">
+                        <div className="rounded-lg bg-[#F6F8FB] p-3">
+                          <div className="text-[10px] uppercase text-[#66758A]">Failure Prob (XGB)</div>
+                          <div className="mt-1 font-mono text-2xl font-bold text-[#1759B6]">
                             {Math.round(Number(ml.ml_failure_probability ?? 0) * 100)}%
                           </div>
                         </div>
                       </div>
                       <div className="space-y-1.5 text-xs">
                         {(ml.top_risk_factors || []).slice(0, 4).map((f: any, idx: number) => (
-                          <div key={idx} className="flex items-center justify-between rounded bg-[#0D1422] px-2.5 py-1.5 font-mono text-[11px]">
-                            <span className="text-[#91A0B7] truncate">{f.feature}</span>
-                            <span className={f.impact >= 0 ? 'text-[#F06472]' : 'text-[#20C997]'}>
+                          <div key={idx} className="flex items-center justify-between rounded bg-[#F6F8FB] px-2.5 py-1.5 font-mono text-[11px]">
+                            <span className="text-[#66758A] truncate">{f.feature}</span>
+                            <span className={f.impact >= 0 ? 'text-[#D84B53]' : 'text-[#17865B]'}>
                               {f.impact >= 0 ? '+' : ''}{f.impact}
                             </span>
                           </div>
@@ -722,15 +722,15 @@ export const UrlAnalyzerPage: React.FC = () => {
                     </div>
 
                     <div className="panel p-5">
-                      <h3 className="text-sm font-semibold text-[#F3F6FC] mb-1">Request Timing Breakdown (ms)</h3>
-                      <p className="text-xs text-[#91A0B7] mb-3">Live DNS, TLS, Origin Avg/P95, and Mean Asset latency</p>
+                      <h3 className="text-sm font-semibold text-[#102746] mb-1">Request Timing Breakdown (ms)</h3>
+                      <p className="text-xs text-[#66758A] mb-3">Live DNS, TLS, Origin Avg/P95, and Mean Asset latency</p>
                       <div className="h-[220px]">
                         <ResponsiveContainer width="100%" height="100%">
                           <BarChart data={timingData}>
                             <CartesianGrid strokeDasharray="3 3" stroke="rgba(145,160,183,0.08)" vertical={false} />
-                            <XAxis dataKey="name" stroke="#91A0B7" fontSize={10} />
-                            <YAxis stroke="#91A0B7" fontSize={10} />
-                            <Tooltip contentStyle={{ backgroundColor: '#182438', border: '1px solid rgba(145,160,183,0.2)', borderRadius: 8, fontSize: 12 }} />
+                            <XAxis dataKey="name" stroke="#66758A" fontSize={10} />
+                            <YAxis stroke="#66758A" fontSize={10} />
+                            <Tooltip contentStyle={{ backgroundColor: '#EAF2FC', border: '1px solid rgba(145,160,183,0.2)', borderRadius: 8, fontSize: 12 }} />
                             <Bar dataKey="ms" radius={[4, 4, 0, 0]}>
                               {timingData.map((t, i) => (
                                 <Cell key={i} fill={t.color} />
@@ -747,7 +747,7 @@ export const UrlAnalyzerPage: React.FC = () => {
               {activeTab === 'solutions' && (
                 <div className="space-y-3">
                   {(report.findings || []).length === 0 ? (
-                    <div className="panel flex items-center gap-2.5 p-5 text-xs text-[#20C997] border-[#20C997]/25">
+                    <div className="panel flex items-center gap-2.5 p-5 text-xs text-[#17865B] border-[#17865B]/25">
                       <CheckCircle2 className="h-4 w-4" /> All live reliability, performance, TLS, and header checks passed!
                     </div>
                   ) : (
@@ -757,25 +757,25 @@ export const UrlAnalyzerPage: React.FC = () => {
                           <div className="flex flex-wrap items-center gap-2">
                             <Wrench
                               className="h-4 w-4 shrink-0"
-                              style={{ color: f.severity === 'critical' ? '#F06472' : f.severity === 'high' ? '#F5B942' : '#35C6F4' }}
+                              style={{ color: f.severity === 'critical' ? '#D84B53' : f.severity === 'high' ? '#D99124' : '#1759B6' }}
                             />
-                            <span className="text-sm font-semibold text-[#F3F6FC]">{f.title}</span>
+                            <span className="text-sm font-semibold text-[#102746]">{f.title}</span>
                             <StatusBadge value={f.severity} />
-                            <span className="rounded bg-[#0D1422] px-2 py-0.5 text-[10px] text-[#91A0B7]">{f.category}</span>
+                            <span className="rounded bg-[#F6F8FB] px-2 py-0.5 text-[10px] text-[#66758A]">{f.category}</span>
                           </div>
-                          <span className="font-mono text-xs text-[#8B7CFF]">+{f.risk_impact}% risk</span>
+                          <span className="font-mono text-xs text-[#1759B6]">+{f.risk_impact}% risk</span>
                         </div>
-                        <p className="mt-2 text-xs text-[#91A0B7]">{f.evidence}</p>
-                        <div className="mt-2.5 rounded-lg border border-[#20C997]/20 bg-[#20C997]/6 px-3 py-2 text-xs text-[#F3F6FC]/90">
-                          <strong className="text-[#20C997]">Solution:</strong> {f.recommendation}
+                        <p className="mt-2 text-xs text-[#66758A]">{f.evidence}</p>
+                        <div className="mt-2.5 rounded-lg border border-[#17865B]/20 bg-[#17865B]/6 px-3 py-2 text-xs text-[#102746]/90">
+                          <strong className="text-[#17865B]">Solution:</strong> {f.recommendation}
                         </div>
                         {f.fix_code && (
-                          <div className="mt-2.5 relative rounded-lg border border-[#91A0B7]/15 bg-[#080D18] p-3 font-mono text-[11px] text-[#35C6F4] overflow-x-auto">
+                          <div className="mt-2.5 relative rounded-lg border border-[#66758A]/15 bg-[#F6F8FB] p-3 font-mono text-[11px] text-[#1759B6] overflow-x-auto">
                             <button
                               onClick={() => copySnippet(`fix-${idx}`, f.fix_code)}
-                              className="absolute right-2 top-2 inline-flex items-center gap-1 rounded bg-[#182438] px-2 py-1 text-[10px] text-[#F3F6FC] hover:text-[#35C6F4]"
+                              className="absolute right-2 top-2 inline-flex items-center gap-1 rounded bg-[#EAF2FC] px-2 py-1 text-[10px] text-[#102746] hover:text-[#1759B6]"
                             >
-                              {copiedIdx === `fix-${idx}` ? <Check className="h-3 w-3 text-[#20C997]" /> : <Copy className="h-3 w-3" />}
+                              {copiedIdx === `fix-${idx}` ? <Check className="h-3 w-3 text-[#17865B]" /> : <Copy className="h-3 w-3" />}
                               {copiedIdx === `fix-${idx}` ? 'Copied' : 'Copy'}
                             </button>
                             <pre className="pr-16 whitespace-pre-wrap">{f.fix_code}</pre>
@@ -788,7 +788,7 @@ export const UrlAnalyzerPage: React.FC = () => {
               )}
 
               {activeTab === 'topology' && (
-                <div className="panel h-[520px] overflow-hidden bg-[#080D18]">
+                <div className="panel h-[520px] overflow-hidden bg-[#F6F8FB]">
                   <ReactFlow nodes={graphNodes} edges={graphEdges} nodeTypes={webNodeTypes} fitView fitViewOptions={{ padding: 0.2 }} proOptions={{ hideAttribution: true }}>
                     <Background color="rgba(145,160,183,0.08)" gap={24} />
                     <Controls />
@@ -798,10 +798,10 @@ export const UrlAnalyzerPage: React.FC = () => {
 
               {activeTab === 'resources' && (
                 <div className="panel overflow-hidden">
-                  <div className="flex flex-wrap items-center gap-3 border-b border-[#91A0B7]/10 p-3.5">
-                    <div className="flex flex-1 min-w-[180px] items-center gap-2 rounded-lg border border-[#91A0B7]/15 bg-[#0D1422] px-3 py-1.5">
-                      <Search className="h-3.5 w-3.5 text-[#91A0B7]" />
-                      <input value={resourceSearch} onChange={(e) => setResourceSearch(e.target.value)} placeholder="Filter URL..." className="flex-1 bg-transparent text-xs text-[#F3F6FC] focus:outline-none" />
+                  <div className="flex flex-wrap items-center gap-3 border-b border-[#66758A]/10 p-3.5">
+                    <div className="flex flex-1 min-w-[180px] items-center gap-2 rounded-lg border border-[#66758A]/15 bg-[#F6F8FB] px-3 py-1.5">
+                      <Search className="h-3.5 w-3.5 text-[#66758A]" />
+                      <input value={resourceSearch} onChange={(e) => setResourceSearch(e.target.value)} placeholder="Filter URL..." className="flex-1 bg-transparent text-xs text-[#102746] focus:outline-none" />
                     </div>
                     <div className="flex flex-wrap gap-1.5">
                       {(['all', 'page', 'script', 'stylesheet', 'image', 'broken'] as const).map((f) => (
@@ -809,7 +809,7 @@ export const UrlAnalyzerPage: React.FC = () => {
                           key={f}
                           onClick={() => setResourceFilter(f)}
                           className={`rounded-md border px-2.5 py-1 text-[11px] font-medium capitalize ${
-                            resourceFilter === f ? 'border-[#35C6F4]/40 bg-[#35C6F4]/12 text-[#35C6F4]' : 'border-[#91A0B7]/15 text-[#91A0B7] hover:text-[#F3F6FC]'
+                            resourceFilter === f ? 'border-[#1759B6]/40 bg-[#1759B6]/12 text-[#1759B6]' : 'border-[#66758A]/15 text-[#66758A] hover:text-[#102746]'
                           }`}
                         >
                           {f}
@@ -819,7 +819,7 @@ export const UrlAnalyzerPage: React.FC = () => {
                   </div>
                   <div className="overflow-x-auto max-h-[420px]">
                     <table className="w-full text-left text-xs">
-                      <thead className="bg-[#0D1422] text-[10px] uppercase tracking-wider text-[#91A0B7]">
+                      <thead className="bg-[#F6F8FB] text-[10px] uppercase tracking-wider text-[#66758A]">
                         <tr>
                           <th className="px-4 py-2.5">Type</th>
                           <th className="px-3 py-2.5">Resource URL</th>
@@ -828,21 +828,21 @@ export const UrlAnalyzerPage: React.FC = () => {
                           <th className="px-3 py-2.5 text-right">Size</th>
                         </tr>
                       </thead>
-                      <tbody className="divide-y divide-[#91A0B7]/10 font-mono text-[11px]">
+                      <tbody className="divide-y divide-[#66758A]/10 font-mono text-[11px]">
                         {filteredResources.map((r, i) => (
-                          <tr key={i} className="hover:bg-[#182438]/40">
-                            <td className="px-4 py-2 uppercase text-[10px] text-[#8B7CFF]">{r.kind}</td>
-                            <td className="px-3 py-2 max-w-md truncate text-[#F3F6FC]" title={r.url}>
+                          <tr key={i} className="hover:bg-[#EAF2FC]/40">
+                            <td className="px-4 py-2 uppercase text-[10px] text-[#1759B6]">{r.kind}</td>
+                            <td className="px-3 py-2 max-w-md truncate text-[#102746]" title={r.url}>
                               {r.url}
-                              {r.error && <div className="text-[10px] text-[#F06472]">{r.error}</div>}
+                              {r.error && <div className="text-[10px] text-[#D84B53]">{r.error}</div>}
                             </td>
                             <td className="px-3 py-2 text-center">
-                              <span className={`rounded px-1.5 py-0.5 text-[10px] font-semibold ${r.ok ? 'bg-[#20C997]/15 text-[#20C997]' : 'bg-[#F06472]/15 text-[#F06472]'}`}>
+                              <span className={`rounded px-1.5 py-0.5 text-[10px] font-semibold ${r.ok ? 'bg-[#17865B]/15 text-[#17865B]' : 'bg-[#D84B53]/15 text-[#D84B53]'}`}>
                                 {r.status_code ?? 'ERR'}
                               </span>
                             </td>
-                            <td className="px-3 py-2 text-right text-[#91A0B7]">{r.latency_ms}ms</td>
-                            <td className="px-3 py-2 text-right text-[#91A0B7]">{r.size_bytes ? `${(r.size_bytes / 1024).toFixed(1)} KB` : '—'}</td>
+                            <td className="px-3 py-2 text-right text-[#66758A]">{r.latency_ms}ms</td>
+                            <td className="px-3 py-2 text-right text-[#66758A]">{r.size_bytes ? `${(r.size_bytes / 1024).toFixed(1)} KB` : '—'}</td>
                           </tr>
                         ))}
                       </tbody>
@@ -855,30 +855,30 @@ export const UrlAnalyzerPage: React.FC = () => {
                 <div className="space-y-4">
                   <div className="panel p-5">
                     <div className="flex items-center justify-between mb-3">
-                      <div className="flex items-center gap-2"><Lock className="h-4 w-4 text-[#8B7CFF]" /><h3 className="text-sm font-semibold text-[#F3F6FC]">TLS / SSL Certificate</h3></div>
+                      <div className="flex items-center gap-2"><Lock className="h-4 w-4 text-[#1759B6]" /><h3 className="text-sm font-semibold text-[#102746]">TLS / SSL Certificate</h3></div>
                       <StatusBadge value={report.tls?.valid ? 'healthy' : 'critical'} />
                     </div>
                     {report.tls?.enabled ? (
                       <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 text-xs">
                         {[['Protocol', report.tls.tls_version], ['Issuer CA', report.tls.issuer], ['Common Name', report.tls.common_name], ['Days Remaining', report.tls.days_remaining !== null ? `${report.tls.days_remaining} days` : '—'], ['Handshake', `${report.tls.handshake_ms}ms`], ['Cipher', report.tls.cipher || '—']].map(([k, v]) => (
-                          <div key={String(k)} className="rounded-lg bg-[#0D1422] p-3">
-                            <div className="text-[10px] text-[#91A0B7]">{k}</div>
-                            <div className="mt-1 font-mono text-xs text-[#F3F6FC] truncate">{v}</div>
+                          <div key={String(k)} className="rounded-lg bg-[#F6F8FB] p-3">
+                            <div className="text-[10px] text-[#66758A]">{k}</div>
+                            <div className="mt-1 font-mono text-xs text-[#102746] truncate">{v}</div>
                           </div>
                         ))}
                       </div>
                     ) : (
-                      <div className="text-xs text-[#F06472]">{report.tls?.error || 'TLS not enabled.'}</div>
+                      <div className="text-xs text-[#D84B53]">{report.tls?.error || 'TLS not enabled.'}</div>
                     )}
                   </div>
 
                   <div className="panel p-5">
                     <div className="flex items-center justify-between mb-3">
-                      <div className="flex items-center gap-2"><Shield className="h-4 w-4 text-[#35C6F4]" /><h3 className="text-sm font-semibold text-[#F3F6FC]">Security Headers (Grade {report.security?.grade})</h3></div>
+                      <div className="flex items-center gap-2"><Shield className="h-4 w-4 text-[#1759B6]" /><h3 className="text-sm font-semibold text-[#102746]">Security Headers (Grade {report.security?.grade})</h3></div>
                       {report.security?.missing_nginx_block && (
                         <button
                           onClick={() => copySnippet('nginx-all', report.security.missing_nginx_block)}
-                          className="inline-flex items-center gap-1 rounded-lg border border-[#35C6F4]/35 bg-[#35C6F4]/10 px-2.5 py-1 text-[11px] text-[#35C6F4]"
+                          className="inline-flex items-center gap-1 rounded-lg border border-[#1759B6]/35 bg-[#1759B6]/10 px-2.5 py-1 text-[11px] text-[#1759B6]"
                         >
                           <Copy className="h-3 w-3" /> Copy Nginx Fix
                         </button>
@@ -886,15 +886,15 @@ export const UrlAnalyzerPage: React.FC = () => {
                     </div>
                     <div className="space-y-2.5">
                       {(report.security?.checks || []).map((c: any) => (
-                        <div key={c.key} className="flex items-start gap-3 rounded-lg bg-[#0D1422] p-3 border border-[#91A0B7]/10">
-                          {c.passed ? <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#20C997]" /> : <XCircle className="mt-0.5 h-4 w-4 shrink-0 text-[#F06472]" />}
+                        <div key={c.key} className="flex items-start gap-3 rounded-lg bg-[#F6F8FB] p-3 border border-[#66758A]/10">
+                          {c.passed ? <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#17865B]" /> : <XCircle className="mt-0.5 h-4 w-4 shrink-0 text-[#D84B53]" />}
                           <div className="flex-1 min-w-0">
                             <div className="flex items-center justify-between gap-2">
-                              <span className="text-xs font-semibold text-[#F3F6FC]">{c.header}</span>
-                              <span className={`text-[10px] font-mono ${c.passed ? 'text-[#20C997]' : 'text-[#F06472]'}`}>{c.passed ? 'PRESENT' : 'MISSING'}</span>
+                              <span className="text-xs font-semibold text-[#102746]">{c.header}</span>
+                              <span className={`text-[10px] font-mono ${c.passed ? 'text-[#17865B]' : 'text-[#D84B53]'}`}>{c.passed ? 'PRESENT' : 'MISSING'}</span>
                             </div>
-                            <div className="mt-0.5 text-[11px] text-[#91A0B7]">{c.description}</div>
-                            {c.value && <div className="mt-1 font-mono text-[10px] text-[#35C6F4] truncate">{c.value}</div>}
+                            <div className="mt-0.5 text-[11px] text-[#66758A]">{c.description}</div>
+                            {c.value && <div className="mt-1 font-mono text-[10px] text-[#1759B6] truncate">{c.value}</div>}
                           </div>
                         </div>
                       ))}
@@ -906,35 +906,35 @@ export const UrlAnalyzerPage: React.FC = () => {
               {activeTab === 'seo' && (
                 <div className="space-y-4">
                   <div className="panel p-5 space-y-3">
-                    <h3 className="text-sm font-semibold text-[#F3F6FC]">SEO, Accessibility &amp; Crawlability</h3>
+                    <h3 className="text-sm font-semibold text-[#102746]">SEO, Accessibility &amp; Crawlability</h3>
                     <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 text-xs">
-                      <div className="rounded-lg bg-[#0D1422] p-3"><div className="text-[10px] text-[#91A0B7]">Title</div><div className="mt-1 text-[#F3F6FC]">{report.seo?.title || '— Missing —'}</div></div>
-                      <div className="rounded-lg bg-[#0D1422] p-3"><div className="text-[10px] text-[#91A0B7]">Viewport</div><div className="mt-1 font-mono text-[#F3F6FC]">{report.seo?.viewport || '— Missing —'}</div></div>
-                      <div className="rounded-lg bg-[#0D1422] p-3 sm:col-span-2"><div className="text-[10px] text-[#91A0B7]">Meta Description</div><div className="mt-1 text-[#F3F6FC]">{report.seo?.meta_description || '— Missing —'}</div></div>
+                      <div className="rounded-lg bg-[#F6F8FB] p-3"><div className="text-[10px] text-[#66758A]">Title</div><div className="mt-1 text-[#102746]">{report.seo?.title || '— Missing —'}</div></div>
+                      <div className="rounded-lg bg-[#F6F8FB] p-3"><div className="text-[10px] text-[#66758A]">Viewport</div><div className="mt-1 font-mono text-[#102746]">{report.seo?.viewport || '— Missing —'}</div></div>
+                      <div className="rounded-lg bg-[#F6F8FB] p-3 sm:col-span-2"><div className="text-[10px] text-[#66758A]">Meta Description</div><div className="mt-1 text-[#102746]">{report.seo?.meta_description || '— Missing —'}</div></div>
                     </div>
                     <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4 pt-2 font-mono text-xs">
                       {[['robots.txt', report.seo?.robots_txt ? 'YES' : 'NO'], ['sitemap.xml', report.seo?.sitemap_xml ? 'YES' : 'NO'], ['H1 Count', report.seo?.h1_count], ['Imgs Missing Alt', report.seo?.imgs_missing_alt], ['Scripts', report.seo?.scripts_count], ['Stylesheets', report.seo?.stylesheets_count], ['Images', report.seo?.images_count], ['Inline JS KB', report.seo?.inline_script_kb]].map(([k, v]) => (
-                        <div key={String(k)} className="rounded-lg bg-[#182438]/60 p-2.5">
-                          <div className="text-[10px] text-[#91A0B7]">{k}</div>
-                          <div className="mt-0.5 text-sm font-semibold text-[#35C6F4]">{v ?? 0}</div>
+                        <div key={String(k)} className="rounded-lg bg-[#EAF2FC]/60 p-2.5">
+                          <div className="text-[10px] text-[#66758A]">{k}</div>
+                          <div className="mt-0.5 text-sm font-semibold text-[#1759B6]">{v ?? 0}</div>
                         </div>
                       ))}
                     </div>
                   </div>
                   {(report.api_endpoints_discovered || []).length > 0 && (
                     <div className="panel p-5">
-                      <h3 className="text-sm font-semibold text-[#F3F6FC] mb-2">Discovered API Endpoints in JS / HTML</h3>
-                      <div className="space-y-1.5 font-mono text-[11px] text-[#35C6F4]">
+                      <h3 className="text-sm font-semibold text-[#102746] mb-2">Discovered API Endpoints in JS / HTML</h3>
+                      <div className="space-y-1.5 font-mono text-[11px] text-[#1759B6]">
                         {report.api_endpoints_discovered.map((api: string) => <div key={api} className="truncate">{api}</div>)}
                       </div>
                     </div>
                   )}
                   {(report.external_domains || []).length > 0 && (
                     <div className="panel p-5">
-                      <div className="flex items-center gap-2 mb-3"><Link2 className="h-4 w-4 text-[#8B7CFF]" /><h3 className="text-sm font-semibold text-[#F3F6FC]">External Domains &amp; CDNs</h3></div>
+                      <div className="flex items-center gap-2 mb-3"><Link2 className="h-4 w-4 text-[#1759B6]" /><h3 className="text-sm font-semibold text-[#102746]">External Domains &amp; CDNs</h3></div>
                       <div className="flex flex-wrap gap-2">
                         {report.external_domains.map((dom: string) => (
-                          <span key={dom} className="rounded-lg border border-[#91A0B7]/15 bg-[#0D1422] px-2.5 py-1 font-mono text-[11px] text-[#F3F6FC]">{dom}</span>
+                          <span key={dom} className="rounded-lg border border-[#66758A]/15 bg-[#F6F8FB] px-2.5 py-1 font-mono text-[11px] text-[#102746]">{dom}</span>
                         ))}
                       </div>
                     </div>

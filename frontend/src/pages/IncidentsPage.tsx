@@ -92,7 +92,7 @@ export const IncidentsPage: React.FC = () => {
         actions={
           <button
             onClick={() => setCreateOpen(true)}
-            className="inline-flex items-center gap-1.5 rounded-lg bg-[#35C6F4] px-3.5 py-2 text-xs font-semibold text-[#080D18] hover:bg-[#5AD2F7]"
+            className="inline-flex items-center gap-1.5 rounded-lg bg-[#1759B6] px-3.5 py-2 text-xs font-semibold text-white hover:bg-[#104592]"
           >
             <Plus className="h-3.5 w-3.5" /> New Incident
           </button>
@@ -101,19 +101,19 @@ export const IncidentsPage: React.FC = () => {
 
       {/* Filter Toolbar */}
       <div className="panel flex flex-wrap items-center gap-3 p-3.5">
-        <div className="flex flex-1 min-w-[200px] items-center gap-2 rounded-lg border border-[#91A0B7]/15 bg-[#0D1422] px-3 py-1.5">
-          <Search className="h-3.5 w-3.5 text-[#91A0B7]" />
+        <div className="flex flex-1 min-w-[200px] items-center gap-2 rounded-lg border border-[#66758A]/15 bg-[#F6F8FB] px-3 py-1.5">
+          <Search className="h-3.5 w-3.5 text-[#66758A]" />
           <input
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Filter by ID, title, or root cause..."
-            className="flex-1 bg-transparent text-xs text-[#F3F6FC] placeholder:text-[#91A0B7]/60 focus:outline-none"
+            className="flex-1 bg-transparent text-xs text-[#102746] placeholder:text-[#66758A]/60 focus:outline-none"
           />
         </div>
         <select
           value={severityFilter}
           onChange={(e) => setSeverityFilter(e.target.value)}
-          className="rounded-lg border border-[#91A0B7]/18 bg-[#0D1422] px-2.5 py-1.5 text-xs text-[#F3F6FC]"
+          className="rounded-lg border border-[#66758A]/18 bg-[#F6F8FB] px-2.5 py-1.5 text-xs text-[#102746]"
         >
           <option value="">All Severities</option>
           <option value="critical">Critical</option>
@@ -124,7 +124,7 @@ export const IncidentsPage: React.FC = () => {
         <select
           value={statusFilter}
           onChange={(e) => setStatusFilter(e.target.value)}
-          className="rounded-lg border border-[#91A0B7]/18 bg-[#0D1422] px-2.5 py-1.5 text-xs text-[#F3F6FC]"
+          className="rounded-lg border border-[#66758A]/18 bg-[#F6F8FB] px-2.5 py-1.5 text-xs text-[#102746]"
         >
           <option value="">All Statuses</option>
           <option value="investigating">Investigating</option>
@@ -145,7 +145,7 @@ export const IncidentsPage: React.FC = () => {
         <div className="panel overflow-hidden">
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="bg-[#0D1422] text-[10px] uppercase tracking-wider text-[#91A0B7]">
+              <thead className="bg-[#F6F8FB] text-[10px] uppercase tracking-wider text-[#66758A]">
                 <tr>
                   <th className="px-4 py-3">ID</th>
                   <th className="px-3 py-3">Incident Title</th>
@@ -156,7 +156,7 @@ export const IncidentsPage: React.FC = () => {
                   <th className="px-3 py-3 text-right">Detected</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#91A0B7]/10">
+              <tbody className="divide-y divide-[#66758A]/10">
                 {incidents.map((inc) => (
                   <tr
                     key={inc.id}
@@ -164,21 +164,21 @@ export const IncidentsPage: React.FC = () => {
                       setSelected(inc);
                       setResolutionDraft(inc.resolution_notes || '');
                     }}
-                    className="cursor-pointer transition-colors hover:bg-[#182438]/60"
+                    className="cursor-pointer transition-colors hover:bg-[#EAF2FC]/60"
                   >
-                    <td className="px-4 py-3 font-mono font-semibold text-[#35C6F4]">{inc.incident_code}</td>
+                    <td className="px-4 py-3 font-mono font-semibold text-[#1759B6]">{inc.incident_code}</td>
                     <td className="px-3 py-3">
-                      <div className="font-medium text-[#F3F6FC] max-w-md truncate">{inc.title}</div>
-                      <div className="text-[10px] text-[#91A0B7] capitalize">{inc.environment} · Assigned: {inc.assigned_to}</div>
+                      <div className="font-medium text-[#102746] max-w-md truncate">{inc.title}</div>
+                      <div className="text-[10px] text-[#66758A] capitalize">{inc.environment} · Assigned: {inc.assigned_to}</div>
                     </td>
                     <td className="px-3 py-3"><StatusBadge value={inc.severity} /></td>
                     <td className="px-3 py-3"><StatusBadge value={inc.status} /></td>
-                    <td className="px-3 py-3 text-[#F3F6FC]">{inc.affected_service_name}</td>
+                    <td className="px-3 py-3 text-[#102746]">{inc.affected_service_name}</td>
                     <td className="px-3 py-3">
-                      <span className="text-[#F3F6FC]">{inc.probable_root_cause}</span>
-                      <span className="ml-1.5 font-mono text-[10px] text-[#8B7CFF]">({Math.round(inc.confidence_score * 100)}%)</span>
+                      <span className="text-[#102746]">{inc.probable_root_cause}</span>
+                      <span className="ml-1.5 font-mono text-[10px] text-[#1759B6]">({Math.round(inc.confidence_score * 100)}%)</span>
                     </td>
-                    <td className="px-3 py-3 text-right font-mono text-[#91A0B7]">{formatRelativeTime(inc.detected_at)}</td>
+                    <td className="px-3 py-3 text-right font-mono text-[#66758A]">{formatRelativeTime(inc.detected_at)}</td>
                   </tr>
                 ))}
               </tbody>
@@ -190,13 +190,13 @@ export const IncidentsPage: React.FC = () => {
       {/* Incident Detail Slide-Over */}
       {selected && (
         <div className="fixed inset-0 z-50 flex justify-end bg-black/60" onClick={() => setSelected(null)}>
-          <div className="h-full w-full max-w-lg overflow-y-auto border-l border-[#91A0B7]/20 bg-[#0D1422] p-6 shadow-2xl" onClick={(e) => e.stopPropagation()}>
+          <div className="h-full w-full max-w-lg overflow-y-auto border-l border-[#66758A]/20 bg-[#F6F8FB] p-6 shadow-2xl" onClick={(e) => e.stopPropagation()}>
             <div className="flex items-start justify-between gap-3">
               <div>
-                <span className="font-mono text-xs font-semibold text-[#35C6F4]">{selected.incident_code}</span>
-                <h2 className="mt-1 text-lg font-semibold text-[#F3F6FC]">{selected.title}</h2>
+                <span className="font-mono text-xs font-semibold text-[#1759B6]">{selected.incident_code}</span>
+                <h2 className="mt-1 text-lg font-semibold text-[#102746]">{selected.title}</h2>
               </div>
-              <button onClick={() => setSelected(null)} className="text-[#91A0B7] hover:text-[#F3F6FC]">
+              <button onClick={() => setSelected(null)} className="text-[#66758A] hover:text-[#102746]">
                 <X className="h-5 w-5" />
               </button>
             </div>
@@ -207,16 +207,16 @@ export const IncidentsPage: React.FC = () => {
               <StatusBadge value={selected.environment} />
             </div>
 
-            <p className="mt-4 text-xs leading-relaxed text-[#91A0B7]">{selected.description}</p>
+            <p className="mt-4 text-xs leading-relaxed text-[#66758A]">{selected.description}</p>
 
             <div className="mt-5 grid grid-cols-2 gap-3 text-xs">
-              <div className="rounded-lg bg-[#121C2D] p-3 border border-[#91A0B7]/12">
-                <div className="text-[10px] text-[#91A0B7]">Affected Service</div>
-                <div className="mt-1 font-medium text-[#F3F6FC]">{selected.affected_service_name}</div>
+              <div className="rounded-lg bg-[#FFFFFF] p-3 border border-[#66758A]/12">
+                <div className="text-[10px] text-[#66758A]">Affected Service</div>
+                <div className="mt-1 font-medium text-[#102746]">{selected.affected_service_name}</div>
               </div>
-              <div className="rounded-lg bg-[#121C2D] p-3 border border-[#91A0B7]/12">
-                <div className="text-[10px] text-[#91A0B7]">Probable Root Cause</div>
-                <div className="mt-1 font-medium text-[#35C6F4]">
+              <div className="rounded-lg bg-[#FFFFFF] p-3 border border-[#66758A]/12">
+                <div className="text-[10px] text-[#66758A]">Probable Root Cause</div>
+                <div className="mt-1 font-medium text-[#1759B6]">
                   {selected.probable_root_cause} ({Math.round(selected.confidence_score * 100)}%)
                 </div>
               </div>
@@ -224,7 +224,7 @@ export const IncidentsPage: React.FC = () => {
 
             {/* Status actions */}
             <div className="mt-5">
-              <label className="mb-1.5 block text-xs font-medium text-[#91A0B7]">Update Status</label>
+              <label className="mb-1.5 block text-xs font-medium text-[#66758A]">Update Status</label>
               <div className="flex flex-wrap gap-2">
                 {['investigating', 'mitigating', 'resolved', 'closed'].map((st) => (
                   <button
@@ -232,8 +232,8 @@ export const IncidentsPage: React.FC = () => {
                     onClick={() => handleUpdate(selected.id, { status: st })}
                     className={`rounded-lg border px-3 py-1.5 text-xs font-medium capitalize ${
                       selected.status === st
-                        ? 'border-[#35C6F4] bg-[#35C6F4]/15 text-[#35C6F4]'
-                        : 'border-[#91A0B7]/18 bg-[#121C2D] text-[#91A0B7] hover:text-[#F3F6FC]'
+                        ? 'border-[#1759B6] bg-[#1759B6]/15 text-[#1759B6]'
+                        : 'border-[#66758A]/18 bg-[#FFFFFF] text-[#66758A] hover:text-[#102746]'
                     }`}
                   >
                     {st}
@@ -244,33 +244,33 @@ export const IncidentsPage: React.FC = () => {
 
             {/* Resolution Notes */}
             <div className="mt-5">
-              <label className="mb-1.5 block text-xs font-medium text-[#91A0B7]">Resolution Notes</label>
+              <label className="mb-1.5 block text-xs font-medium text-[#66758A]">Resolution Notes</label>
               <textarea
                 rows={3}
                 value={resolutionDraft}
                 onChange={(e) => setResolutionDraft(e.target.value)}
                 placeholder="Document remediation actions, rollback steps, or post-mortem notes..."
-                className="w-full rounded-lg border border-[#91A0B7]/20 bg-[#121C2D] p-2.5 text-xs text-[#F3F6FC] focus:border-[#35C6F4] focus:outline-none"
+                className="w-full rounded-lg border border-[#66758A]/20 bg-[#FFFFFF] p-2.5 text-xs text-[#102746] focus:border-[#1759B6] focus:outline-none"
               />
               <button
                 onClick={() => handleUpdate(selected.id, { resolution_notes: resolutionDraft, note: 'Updated resolution notes.' })}
-                className="mt-2 rounded-lg bg-[#35C6F4] px-3 py-1.5 text-xs font-semibold text-[#080D18] hover:bg-[#5AD2F7]"
+                className="mt-2 rounded-lg bg-[#1759B6] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#104592]"
               >
                 Save Notes
               </button>
             </div>
 
             {/* Investigation History */}
-            <div className="mt-6 border-t border-[#91A0B7]/12 pt-4">
-              <h3 className="text-xs font-semibold uppercase tracking-wider text-[#91A0B7] mb-3">Investigation History</h3>
+            <div className="mt-6 border-t border-[#66758A]/12 pt-4">
+              <h3 className="text-xs font-semibold uppercase tracking-wider text-[#66758A] mb-3">Investigation History</h3>
               <div className="space-y-2.5">
                 {(selected.history || []).map((h, i) => (
-                  <div key={i} className="rounded-lg bg-[#121C2D] border border-[#91A0B7]/10 p-3 text-xs">
+                  <div key={i} className="rounded-lg bg-[#FFFFFF] border border-[#66758A]/10 p-3 text-xs">
                     <div className="flex items-center justify-between text-[10px]">
-                      <span className="font-semibold text-[#8B7CFF]">{h.actor}</span>
-                      <span className="font-mono text-[#91A0B7]">{formatRelativeTime(h.at)}</span>
+                      <span className="font-semibold text-[#1759B6]">{h.actor}</span>
+                      <span className="font-mono text-[#66758A]">{formatRelativeTime(h.at)}</span>
                     </div>
-                    <div className="mt-1 text-[#F3F6FC]/90">{h.event}</div>
+                    <div className="mt-1 text-[#102746]/90">{h.event}</div>
                   </div>
                 ))}
               </div>
@@ -284,29 +284,29 @@ export const IncidentsPage: React.FC = () => {
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/65 p-4" onClick={() => setCreateOpen(false)}>
           <div className="panel w-full max-w-md p-6 shadow-2xl" onClick={(e) => e.stopPropagation()}>
             <div className="flex items-center justify-between mb-4">
-              <h2 className="text-base font-semibold text-[#F3F6FC]">Create New Incident</h2>
-              <button onClick={() => setCreateOpen(false)} className="text-[#91A0B7] hover:text-[#F3F6FC]">
+              <h2 className="text-base font-semibold text-[#102746]">Create New Incident</h2>
+              <button onClick={() => setCreateOpen(false)} className="text-[#66758A] hover:text-[#102746]">
                 <X className="h-4 w-4" />
               </button>
             </div>
             <form onSubmit={handleCreate} className="space-y-3.5">
               <div>
-                <label className="mb-1 block text-xs text-[#91A0B7]">Incident Title</label>
+                <label className="mb-1 block text-xs text-[#66758A]">Incident Title</label>
                 <input
                   required
                   value={newTitle}
                   onChange={(e) => setNewTitle(e.target.value)}
                   placeholder="Checkout p95 latency breach..."
-                  className="w-full rounded-lg border border-[#91A0B7]/20 bg-[#0D1422] px-3 py-2 text-xs text-[#F3F6FC]"
+                  className="w-full rounded-lg border border-[#66758A]/20 bg-[#F6F8FB] px-3 py-2 text-xs text-[#102746]"
                 />
               </div>
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="mb-1 block text-xs text-[#91A0B7]">Severity</label>
+                  <label className="mb-1 block text-xs text-[#66758A]">Severity</label>
                   <select
                     value={newSeverity}
                     onChange={(e) => setNewSeverity(e.target.value as any)}
-                    className="w-full rounded-lg border border-[#91A0B7]/20 bg-[#0D1422] px-3 py-2 text-xs text-[#F3F6FC]"
+                    className="w-full rounded-lg border border-[#66758A]/20 bg-[#F6F8FB] px-3 py-2 text-xs text-[#102746]"
                   >
                     <option value="critical">Critical</option>
                     <option value="high">High</option>
@@ -315,11 +315,11 @@ export const IncidentsPage: React.FC = () => {
                   </select>
                 </div>
                 <div>
-                  <label className="mb-1 block text-xs text-[#91A0B7]">Affected Service</label>
+                  <label className="mb-1 block text-xs text-[#66758A]">Affected Service</label>
                   <select
                     value={newService}
                     onChange={(e) => setNewService(e.target.value)}
-                    className="w-full rounded-lg border border-[#91A0B7]/20 bg-[#0D1422] px-3 py-2 text-xs text-[#F3F6FC]"
+                    className="w-full rounded-lg border border-[#66758A]/20 bg-[#F6F8FB] px-3 py-2 text-xs text-[#102746]"
                   >
                     {services.map((s) => (
                       <option key={s.slug} value={s.slug}>
@@ -330,26 +330,26 @@ export const IncidentsPage: React.FC = () => {
                 </div>
               </div>
               <div>
-                <label className="mb-1 block text-xs text-[#91A0B7]">Description</label>
+                <label className="mb-1 block text-xs text-[#66758A]">Description</label>
                 <textarea
                   rows={3}
                   value={newDesc}
                   onChange={(e) => setNewDesc(e.target.value)}
                   placeholder="Observed symptoms, affected endpoints, or alert context..."
-                  className="w-full rounded-lg border border-[#91A0B7]/20 bg-[#0D1422] p-2.5 text-xs text-[#F3F6FC]"
+                  className="w-full rounded-lg border border-[#66758A]/20 bg-[#F6F8FB] p-2.5 text-xs text-[#102746]"
                 />
               </div>
               <div className="flex justify-end gap-2 pt-2">
                 <button
                   type="button"
                   onClick={() => setCreateOpen(false)}
-                  className="rounded-lg border border-[#91A0B7]/20 px-3 py-1.5 text-xs text-[#91A0B7]"
+                  className="rounded-lg border border-[#66758A]/20 px-3 py-1.5 text-xs text-[#66758A]"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="rounded-lg bg-[#35C6F4] px-4 py-1.5 text-xs font-semibold text-[#080D18]"
+                  className="rounded-lg bg-[#1759B6] px-4 py-1.5 text-xs font-semibold text-white"
                 >
                   Create &amp; Auto-Rank RCA
                 </button>

@@ -132,8 +132,8 @@ export const LiveMonitoringPage: React.FC = () => {
             <span
               className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] font-medium ${
                 wsConnected
-                  ? 'border-[#20C997]/30 bg-[#20C997]/10 text-[#20C997]'
-                  : 'border-[#91A0B7]/25 bg-[#182438] text-[#91A0B7]'
+                  ? 'border-[#17865B]/30 bg-[#17865B]/10 text-[#17865B]'
+                  : 'border-[#66758A]/25 bg-[#EAF2FC] text-[#66758A]'
               }`}
             >
               {wsConnected ? <Wifi className="h-3.5 w-3.5" /> : <WifiOff className="h-3.5 w-3.5" />}
@@ -141,14 +141,14 @@ export const LiveMonitoringPage: React.FC = () => {
             </span>
             <button
               onClick={() => setPaused((p) => !p)}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-[#91A0B7]/20 bg-[#121C2D] px-3 py-1.5 text-xs font-medium text-[#F3F6FC] hover:border-[#35C6F4]/35"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-[#66758A]/20 bg-[#FFFFFF] px-3 py-1.5 text-xs font-medium text-[#102746] hover:border-[#1759B6]/35"
             >
-              {paused ? <Play className="h-3.5 w-3.5 text-[#20C997]" /> : <Pause className="h-3.5 w-3.5 text-[#F5B942]" />}
+              {paused ? <Play className="h-3.5 w-3.5 text-[#17865B]" /> : <Pause className="h-3.5 w-3.5 text-[#D99124]" />}
               {paused ? 'Resume' : 'Pause'}
             </button>
             <button
               onClick={handleManualTick}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-[#35C6F4]/30 bg-[#35C6F4]/10 px-3 py-1.5 text-xs font-medium text-[#35C6F4] hover:bg-[#35C6F4]/20"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-[#1759B6]/30 bg-[#1759B6]/10 px-3 py-1.5 text-xs font-medium text-[#1759B6] hover:bg-[#1759B6]/20"
             >
               <RefreshCw className="h-3.5 w-3.5" /> Sample Now
             </button>
@@ -159,11 +159,11 @@ export const LiveMonitoringPage: React.FC = () => {
       {/* Filters bar */}
       <div className="panel flex flex-wrap items-center gap-4 p-4">
         <div className="flex items-center gap-2">
-          <span className="text-xs text-[#91A0B7]">Primary Service</span>
+          <span className="text-xs text-[#66758A]">Primary Service</span>
           <select
             value={selectedSlug}
             onChange={(e) => setSelectedSlug(e.target.value)}
-            className="rounded-lg border border-[#91A0B7]/20 bg-[#0D1422] px-3 py-1.5 text-xs text-[#F3F6FC] focus:border-[#35C6F4] focus:outline-none"
+            className="rounded-lg border border-[#66758A]/20 bg-[#F6F8FB] px-3 py-1.5 text-xs text-[#102746] focus:border-[#1759B6] focus:outline-none"
           >
             {services.map((s) => (
               <option key={s.slug} value={s.slug}>
@@ -174,11 +174,11 @@ export const LiveMonitoringPage: React.FC = () => {
         </div>
 
         <div className="flex items-center gap-2">
-          <span className="text-xs text-[#91A0B7]">Compare Overlay</span>
+          <span className="text-xs text-[#66758A]">Compare Overlay</span>
           <select
             value={compareSlug}
             onChange={(e) => setCompareSlug(e.target.value)}
-            className="rounded-lg border border-[#91A0B7]/20 bg-[#0D1422] px-3 py-1.5 text-xs text-[#F3F6FC] focus:border-[#35C6F4] focus:outline-none"
+            className="rounded-lg border border-[#66758A]/20 bg-[#F6F8FB] px-3 py-1.5 text-xs text-[#102746] focus:border-[#1759B6] focus:outline-none"
           >
             <option value="">None</option>
             {services
@@ -194,8 +194,8 @@ export const LiveMonitoringPage: React.FC = () => {
         {telemetry?.service && (
           <div className="ml-auto flex items-center gap-2.5 text-xs">
             <StatusBadge value={telemetry.service.status || 'healthy'} />
-            <span className="font-mono text-[#91A0B7]">{telemetry.service.version}</span>
-            <span className="text-[#91A0B7]">Owner: {telemetry.service.owner}</span>
+            <span className="font-mono text-[#66758A]">{telemetry.service.version}</span>
+            <span className="text-[#66758A]">Owner: {telemetry.service.owner}</span>
           </div>
         )}
       </div>
@@ -215,20 +215,20 @@ export const LiveMonitoringPage: React.FC = () => {
       {/* Charts Grid */}
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
         <div className="panel p-5">
-          <h3 className="text-sm font-semibold text-[#F3F6FC]">Response Latency Comparison (ms)</h3>
-          <p className="mb-3 text-xs text-[#91A0B7]">
+          <h3 className="text-sm font-semibold text-[#102746]">Response Latency Comparison (ms)</h3>
+          <p className="mb-3 text-xs text-[#66758A]">
             {selectedSlug} {compareSlug && compareSlug !== selectedSlug ? `vs ${compareSlug}` : ''}
           </p>
           <div className="h-[240px]">
             <ResponsiveContainer width="100%" height="100%">
               <LineChart data={series}>
                 <CartesianGrid strokeDasharray="3 3" stroke="rgba(145,160,183,0.08)" />
-                <XAxis dataKey="time" stroke="#91A0B7" fontSize={10} />
-                <YAxis stroke="#91A0B7" fontSize={10} />
-                <Tooltip contentStyle={{ backgroundColor: '#182438', border: '1px solid rgba(145,160,183,0.2)', borderRadius: 8, fontSize: 12 }} />
-                <Line type="monotone" dataKey="response_latency_ms" name={selectedSlug} stroke="#35C6F4" strokeWidth={2} dot={false} />
+                <XAxis dataKey="time" stroke="#66758A" fontSize={10} />
+                <YAxis stroke="#66758A" fontSize={10} />
+                <Tooltip contentStyle={{ backgroundColor: '#EAF2FC', border: '1px solid rgba(145,160,183,0.2)', borderRadius: 8, fontSize: 12 }} />
+                <Line type="monotone" dataKey="response_latency_ms" name={selectedSlug} stroke="#1759B6" strokeWidth={2} dot={false} />
                 {compareSlug && compareSlug !== selectedSlug && (
-                  <Line type="monotone" dataKey="compare_latency_ms" name={compareSlug} stroke="#8B7CFF" strokeWidth={2} strokeDasharray="4 4" dot={false} />
+                  <Line type="monotone" dataKey="compare_latency_ms" name={compareSlug} stroke="#1759B6" strokeWidth={2} strokeDasharray="4 4" dot={false} />
                 )}
               </LineChart>
             </ResponsiveContainer>
@@ -236,51 +236,51 @@ export const LiveMonitoringPage: React.FC = () => {
         </div>
 
         <div className="panel p-5">
-          <h3 className="text-sm font-semibold text-[#F3F6FC]">CPU &amp; Memory Saturation (%)</h3>
-          <p className="mb-3 text-xs text-[#91A0B7]">Compute resource utilization envelopes</p>
+          <h3 className="text-sm font-semibold text-[#102746]">CPU &amp; Memory Saturation (%)</h3>
+          <p className="mb-3 text-xs text-[#66758A]">Compute resource utilization envelopes</p>
           <div className="h-[240px]">
             <ResponsiveContainer width="100%" height="100%">
               <AreaChart data={series}>
                 <CartesianGrid strokeDasharray="3 3" stroke="rgba(145,160,183,0.08)" />
-                <XAxis dataKey="time" stroke="#91A0B7" fontSize={10} />
-                <YAxis domain={[0, 100]} stroke="#91A0B7" fontSize={10} />
-                <Tooltip contentStyle={{ backgroundColor: '#182438', border: '1px solid rgba(145,160,183,0.2)', borderRadius: 8, fontSize: 12 }} />
-                <Area type="monotone" dataKey="cpu_usage" name="CPU %" stroke="#35C6F4" fill="#35C6F4" fillOpacity={0.14} strokeWidth={2} />
-                <Area type="monotone" dataKey="memory_usage" name="Memory %" stroke="#8B7CFF" fill="#8B7CFF" fillOpacity={0.12} strokeWidth={2} />
+                <XAxis dataKey="time" stroke="#66758A" fontSize={10} />
+                <YAxis domain={[0, 100]} stroke="#66758A" fontSize={10} />
+                <Tooltip contentStyle={{ backgroundColor: '#EAF2FC', border: '1px solid rgba(145,160,183,0.2)', borderRadius: 8, fontSize: 12 }} />
+                <Area type="monotone" dataKey="cpu_usage" name="CPU %" stroke="#1759B6" fill="#1759B6" fillOpacity={0.14} strokeWidth={2} />
+                <Area type="monotone" dataKey="memory_usage" name="Memory %" stroke="#1759B6" fill="#1759B6" fillOpacity={0.12} strokeWidth={2} />
               </AreaChart>
             </ResponsiveContainer>
           </div>
         </div>
 
         <div className="panel p-5">
-          <h3 className="text-sm font-semibold text-[#F3F6FC]">Error Rate (%) &amp; DB Query Latency</h3>
-          <p className="mb-3 text-xs text-[#91A0B7]">Correlated backend stress indicators</p>
+          <h3 className="text-sm font-semibold text-[#102746]">Error Rate (%) &amp; DB Query Latency</h3>
+          <p className="mb-3 text-xs text-[#66758A]">Correlated backend stress indicators</p>
           <div className="h-[220px]">
             <ResponsiveContainer width="100%" height="100%">
               <LineChart data={series}>
                 <CartesianGrid strokeDasharray="3 3" stroke="rgba(145,160,183,0.08)" />
-                <XAxis dataKey="time" stroke="#91A0B7" fontSize={10} />
-                <YAxis stroke="#91A0B7" fontSize={10} />
-                <Tooltip contentStyle={{ backgroundColor: '#182438', border: '1px solid rgba(145,160,183,0.2)', borderRadius: 8, fontSize: 12 }} />
-                <Line type="monotone" dataKey="error_rate_pct" name="Error Rate %" stroke="#F06472" strokeWidth={2} dot={false} />
-                <Line type="monotone" dataKey="db_query_latency_ms" name="DB Latency (ms)" stroke="#F5B942" strokeWidth={2} dot={false} />
+                <XAxis dataKey="time" stroke="#66758A" fontSize={10} />
+                <YAxis stroke="#66758A" fontSize={10} />
+                <Tooltip contentStyle={{ backgroundColor: '#EAF2FC', border: '1px solid rgba(145,160,183,0.2)', borderRadius: 8, fontSize: 12 }} />
+                <Line type="monotone" dataKey="error_rate_pct" name="Error Rate %" stroke="#D84B53" strokeWidth={2} dot={false} />
+                <Line type="monotone" dataKey="db_query_latency_ms" name="DB Latency (ms)" stroke="#D99124" strokeWidth={2} dot={false} />
               </LineChart>
             </ResponsiveContainer>
           </div>
         </div>
 
         <div className="panel p-5">
-          <h3 className="text-sm font-semibold text-[#F3F6FC]">Throughput (RPS) &amp; Network (Mbps)</h3>
-          <p className="mb-3 text-xs text-[#91A0B7]">Service traffic volume profile</p>
+          <h3 className="text-sm font-semibold text-[#102746]">Throughput (RPS) &amp; Network (Mbps)</h3>
+          <p className="mb-3 text-xs text-[#66758A]">Service traffic volume profile</p>
           <div className="h-[220px]">
             <ResponsiveContainer width="100%" height="100%">
               <AreaChart data={series}>
                 <CartesianGrid strokeDasharray="3 3" stroke="rgba(145,160,183,0.08)" />
-                <XAxis dataKey="time" stroke="#91A0B7" fontSize={10} />
-                <YAxis stroke="#91A0B7" fontSize={10} />
-                <Tooltip contentStyle={{ backgroundColor: '#182438', border: '1px solid rgba(145,160,183,0.2)', borderRadius: 8, fontSize: 12 }} />
-                <Area type="monotone" dataKey="request_rate_rps" name="RPS" stroke="#20C997" fill="#20C997" fillOpacity={0.14} strokeWidth={2} />
-                <Area type="monotone" dataKey="network_throughput_mbps" name="Network Mbps" stroke="#35C6F4" fill="#35C6F4" fillOpacity={0.08} strokeWidth={1.6} />
+                <XAxis dataKey="time" stroke="#66758A" fontSize={10} />
+                <YAxis stroke="#66758A" fontSize={10} />
+                <Tooltip contentStyle={{ backgroundColor: '#EAF2FC', border: '1px solid rgba(145,160,183,0.2)', borderRadius: 8, fontSize: 12 }} />
+                <Area type="monotone" dataKey="request_rate_rps" name="RPS" stroke="#17865B" fill="#17865B" fillOpacity={0.14} strokeWidth={2} />
+                <Area type="monotone" dataKey="network_throughput_mbps" name="Network Mbps" stroke="#1759B6" fill="#1759B6" fillOpacity={0.08} strokeWidth={1.6} />
               </AreaChart>
             </ResponsiveContainer>
           </div>
@@ -289,25 +289,25 @@ export const LiveMonitoringPage: React.FC = () => {
 
       {/* Live Structured Log Stream */}
       <div className="panel overflow-hidden">
-        <div className="flex items-center justify-between border-b border-[#91A0B7]/10 px-5 py-3">
-          <div className="flex items-center gap-2 text-sm font-semibold text-[#F3F6FC]">
-            <Terminal className="h-4 w-4 text-[#35C6F4]" /> Structured Log Stream ({selectedSlug})
+        <div className="flex items-center justify-between border-b border-[#66758A]/10 px-5 py-3">
+          <div className="flex items-center gap-2 text-sm font-semibold text-[#102746]">
+            <Terminal className="h-4 w-4 text-[#1759B6]" /> Structured Log Stream ({selectedSlug})
           </div>
-          <span className="font-mono text-[11px] text-[#91A0B7]">{logs.length} recent entries</span>
+          <span className="font-mono text-[11px] text-[#66758A]">{logs.length} recent entries</span>
         </div>
-        <div className="max-h-64 divide-y divide-[#91A0B7]/8 overflow-y-auto bg-[#0A101D] font-mono text-[11px]">
+        <div className="max-h-64 divide-y divide-[#66758A]/8 overflow-y-auto bg-[#0A101D] font-mono text-[11px]">
           {logs.map((l) => (
-            <div key={l.id} className="flex items-start gap-3 px-4 py-2 hover:bg-[#121C2D]/60">
-              <span className="shrink-0 text-[#91A0B7]/70">{new Date(l.timestamp).toTimeString().slice(0, 8)}</span>
+            <div key={l.id} className="flex items-start gap-3 px-4 py-2 hover:bg-[#FFFFFF]/60">
+              <span className="shrink-0 text-[#66758A]/70">{new Date(l.timestamp).toTimeString().slice(0, 8)}</span>
               <span
                 className={`shrink-0 w-12 font-semibold ${
-                  l.level === 'ERROR' ? 'text-[#F06472]' : l.level === 'WARN' ? 'text-[#F5B942]' : 'text-[#20C997]'
+                  l.level === 'ERROR' ? 'text-[#D84B53]' : l.level === 'WARN' ? 'text-[#D99124]' : 'text-[#17865B]'
                 }`}
               >
                 {l.level}
               </span>
-              <span className="flex-1 text-[#F3F6FC]/90">{l.message}</span>
-              <span className="hidden sm:inline shrink-0 text-[#8B7CFF]">{l.trace_id}</span>
+              <span className="flex-1 text-[#102746]/90">{l.message}</span>
+              <span className="hidden sm:inline shrink-0 text-[#1759B6]">{l.trace_id}</span>
             </div>
           ))}
         </div>

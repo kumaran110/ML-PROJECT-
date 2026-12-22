@@ -98,29 +98,29 @@ export const FailurePredictionPage: React.FC = () => {
       {/* Main Ranking + Explainability */}
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
         <div className="panel overflow-hidden lg:col-span-5">
-          <div className="border-b border-[#91A0B7]/10 px-5 py-3.5">
-            <h2 className="text-sm font-semibold text-[#F3F6FC]">Service Failure Probability Ranking</h2>
-            <p className="text-xs text-[#91A0B7]">Select a service to inspect local risk drivers &amp; forecast</p>
+          <div className="border-b border-[#66758A]/10 px-5 py-3.5">
+            <h2 className="text-sm font-semibold text-[#102746]">Service Failure Probability Ranking</h2>
+            <p className="text-xs text-[#66758A]">Select a service to inspect local risk drivers &amp; forecast</p>
           </div>
-          <div className="divide-y divide-[#91A0B7]/10 max-h-[420px] overflow-y-auto">
+          <div className="divide-y divide-[#66758A]/10 max-h-[420px] overflow-y-auto">
             {predictions.map((p) => {
               const pct = Math.round(p.failure_probability * 100);
-              const color = pct >= 72 ? '#F06472' : pct >= 45 ? '#F5B942' : '#20C997';
+              const color = pct >= 72 ? '#D84B53' : pct >= 45 ? '#D99124' : '#17865B';
               const isSelected = selected?.service_slug === p.service_slug;
               return (
                 <button
                   key={p.service_slug}
                   onClick={() => setSelectedSlug(p.service_slug)}
                   className={`flex w-full items-center justify-between gap-3 px-4 py-3 text-left transition-colors ${
-                    isSelected ? 'bg-[#182438]' : 'hover:bg-[#182438]/45'
+                    isSelected ? 'bg-[#EAF2FC]' : 'hover:bg-[#EAF2FC]/45'
                   }`}
                 >
                   <div className="min-w-0">
                     <div className="flex items-center gap-2">
-                      <span className="text-xs font-semibold text-[#F3F6FC] truncate">{p.service_name}</span>
+                      <span className="text-xs font-semibold text-[#102746] truncate">{p.service_name}</span>
                       <StatusBadge value={p.risk_level} />
                     </div>
-                    <div className="mt-1 font-mono text-[10px] text-[#91A0B7]">
+                    <div className="mt-1 font-mono text-[10px] text-[#66758A]">
                       tier {p.tier} · {p.category} · {p.owner}
                     </div>
                   </div>
@@ -128,7 +128,7 @@ export const FailurePredictionPage: React.FC = () => {
                     <div className="font-mono text-base font-bold" style={{ color }}>
                       {pct}%
                     </div>
-                    <div className="mt-1 h-1 w-16 overflow-hidden rounded-full bg-[#0D1422]">
+                    <div className="mt-1 h-1 w-16 overflow-hidden rounded-full bg-[#F6F8FB]">
                       <div className="h-full rounded-full" style={{ width: `${pct}%`, backgroundColor: color }} />
                     </div>
                   </div>
@@ -144,14 +144,14 @@ export const FailurePredictionPage: React.FC = () => {
             <div className="panel p-5">
               <div className="flex flex-wrap items-start justify-between gap-2 mb-3">
                 <div>
-                  <h2 className="text-sm font-semibold text-[#F3F6FC]">
+                  <h2 className="text-sm font-semibold text-[#102746]">
                     Risk Drivers — {selected.service_name}
                   </h2>
-                  <p className="text-xs text-[#91A0B7]">
+                  <p className="text-xs text-[#66758A]">
                     Local feature impact contribution (positive increases incident probability)
                   </p>
                 </div>
-                <span className="font-mono text-lg font-bold text-[#35C6F4]">
+                <span className="font-mono text-lg font-bold text-[#1759B6]">
                   {Math.round(selected.failure_probability * 100)}%
                 </span>
               </div>
@@ -163,12 +163,12 @@ export const FailurePredictionPage: React.FC = () => {
                     margin={{ left: 20, right: 20 }}
                   >
                     <CartesianGrid strokeDasharray="3 3" stroke="rgba(145,160,183,0.08)" horizontal={false} />
-                    <XAxis type="number" stroke="#91A0B7" fontSize={10} />
-                    <YAxis type="category" dataKey="feature" stroke="#91A0B7" fontSize={10} width={150} />
-                    <Tooltip contentStyle={{ backgroundColor: '#182438', border: '1px solid rgba(145,160,183,0.2)', borderRadius: 8, fontSize: 11 }} />
+                    <XAxis type="number" stroke="#66758A" fontSize={10} />
+                    <YAxis type="category" dataKey="feature" stroke="#66758A" fontSize={10} width={150} />
+                    <Tooltip contentStyle={{ backgroundColor: '#EAF2FC', border: '1px solid rgba(145,160,183,0.2)', borderRadius: 8, fontSize: 11 }} />
                     <Bar dataKey="impact" name="Impact Score" radius={[0, 4, 4, 0]}>
                       {(selected.explanation?.top_factors || []).map((f, idx) => (
-                        <Cell key={idx} fill={f.impact >= 0 ? '#F06472' : '#20C997'} />
+                        <Cell key={idx} fill={f.impact >= 0 ? '#D84B53' : '#17865B'} />
                       ))}
                     </Bar>
                   </BarChart>
@@ -181,13 +181,13 @@ export const FailurePredictionPage: React.FC = () => {
           <div className="panel p-5">
             <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
               <div>
-                <h2 className="text-sm font-semibold text-[#F3F6FC]">Sequential Telemetry Forecast (Model C)</h2>
-                <p className="text-xs text-[#91A0B7]">Autoregressive 30-minute horizon projection with 90% uncertainty band</p>
+                <h2 className="text-sm font-semibold text-[#102746]">Sequential Telemetry Forecast (Model C)</h2>
+                <p className="text-xs text-[#66758A]">Autoregressive 30-minute horizon projection with 90% uncertainty band</p>
               </div>
               <select
                 value={metric}
                 onChange={(e) => setMetric(e.target.value)}
-                className="rounded-lg border border-[#91A0B7]/20 bg-[#0D1422] px-2.5 py-1 text-xs text-[#F3F6FC]"
+                className="rounded-lg border border-[#66758A]/20 bg-[#F6F8FB] px-2.5 py-1 text-xs text-[#102746]"
               >
                 <option value="response_latency_ms">Response Latency (ms)</option>
                 <option value="cpu_usage">CPU Usage (%)</option>
@@ -200,12 +200,12 @@ export const FailurePredictionPage: React.FC = () => {
               <ResponsiveContainer width="100%" height="100%">
                 <AreaChart data={combinedForecast}>
                   <CartesianGrid strokeDasharray="3 3" stroke="rgba(145,160,183,0.08)" />
-                  <XAxis dataKey="time" stroke="#91A0B7" fontSize={10} />
-                  <YAxis stroke="#91A0B7" fontSize={10} />
-                  <Tooltip contentStyle={{ backgroundColor: '#182438', border: '1px solid rgba(145,160,183,0.2)', borderRadius: 8, fontSize: 12 }} />
-                  <Area type="monotone" dataKey="actual" name="Observed" stroke="#35C6F4" fill="#35C6F4" fillOpacity={0.14} strokeWidth={2} />
-                  <Area type="monotone" dataKey="upper" name="Upper 90%" stroke="#8B7CFF" fill="#8B7CFF" fillOpacity={0.12} strokeDasharray="3 3" strokeWidth={1} />
-                  <Area type="monotone" dataKey="predicted" name="Forecast" stroke="#8B7CFF" fill="transparent" strokeWidth={2.2} strokeDasharray="5 3" />
+                  <XAxis dataKey="time" stroke="#66758A" fontSize={10} />
+                  <YAxis stroke="#66758A" fontSize={10} />
+                  <Tooltip contentStyle={{ backgroundColor: '#EAF2FC', border: '1px solid rgba(145,160,183,0.2)', borderRadius: 8, fontSize: 12 }} />
+                  <Area type="monotone" dataKey="actual" name="Observed" stroke="#1759B6" fill="#1759B6" fillOpacity={0.14} strokeWidth={2} />
+                  <Area type="monotone" dataKey="upper" name="Upper 90%" stroke="#1759B6" fill="#1759B6" fillOpacity={0.12} strokeDasharray="3 3" strokeWidth={1} />
+                  <Area type="monotone" dataKey="predicted" name="Forecast" stroke="#1759B6" fill="transparent" strokeWidth={2.2} strokeDasharray="5 3" />
                 </AreaChart>
               </ResponsiveContainer>
             </div>
@@ -215,15 +215,15 @@ export const FailurePredictionPage: React.FC = () => {
 
       {/* Optional LSTM Extension note */}
       {data?.lstm_extension && (
-        <div className="panel flex flex-wrap items-center justify-between gap-4 p-4 border-[#8B7CFF]/25">
+        <div className="panel flex flex-wrap items-center justify-between gap-4 p-4 border-[#1759B6]/25">
           <div className="flex items-start gap-3">
-            <div className="rounded-lg bg-[#8B7CFF]/15 p-2 text-[#8B7CFF]">
+            <div className="rounded-lg bg-[#1759B6]/15 p-2 text-[#1759B6]">
               <Cpu className="h-4 w-4" />
             </div>
             <div>
-              <div className="text-xs font-semibold text-[#F3F6FC]">Optional LSTM Sequence Forecasting Extension</div>
-              <div className="mt-0.5 text-[11px] text-[#91A0B7]">
-                Architecture: <span className="font-mono text-[#F3F6FC]">{data.lstm_extension.architecture}</span> · {data.lstm_extension.note}
+              <div className="text-xs font-semibold text-[#102746]">Optional LSTM Sequence Forecasting Extension</div>
+              <div className="mt-0.5 text-[11px] text-[#66758A]">
+                Architecture: <span className="font-mono text-[#102746]">{data.lstm_extension.architecture}</span> · {data.lstm_extension.note}
               </div>
             </div>
           </div>

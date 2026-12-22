@@ -187,14 +187,14 @@ export const SecuritySentinelPage: React.FC = () => {
 
       {/* Pin Permanent URL Bar — flat clean surface, zero gradient */}
       <form onSubmit={handlePinAndScan} className="panel p-4 flex flex-col gap-3 lg:flex-row lg:items-center">
-        <div className="flex flex-1 items-center gap-3 rounded-lg border border-[#94A3B8]/20 bg-[#0B111B] px-3.5 py-2.5 focus-within:border-[#38BDF8]">
-          <ShieldCheck className="h-4 w-4 shrink-0 text-[#94A3B8]" />
+        <div className="flex flex-1 items-center gap-3 rounded-lg border border-[#66758A]/20 bg-[#F6F8FB] px-3.5 py-2.5 focus-within:border-[#1759B6]">
+          <ShieldCheck className="h-4 w-4 shrink-0 text-[#66758A]" />
           <input
             type="text"
             value={pinUrl}
             onChange={(e) => setPinUrl(e.target.value)}
             placeholder="Paste website URL to pin permanently (e.g. https://example.com)"
-            className="flex-1 bg-transparent font-mono text-xs text-[#F1F5F9] placeholder:text-[#64748B] focus:outline-none"
+            className="flex-1 bg-transparent font-mono text-xs text-[#102746] placeholder:text-[#66758A] focus:outline-none"
           />
         </div>
         <input
@@ -202,46 +202,46 @@ export const SecuritySentinelPage: React.FC = () => {
           value={pinLabel}
           onChange={(e) => setPinLabel(e.target.value)}
           placeholder="Label (optional)"
-          className="rounded-lg border border-[#94A3B8]/20 bg-[#0B111B] px-3.5 py-2.5 text-xs text-[#F1F5F9] placeholder:text-[#64748B] lg:w-44 focus:border-[#38BDF8] focus:outline-none"
+          className="rounded-lg border border-[#66758A]/20 bg-[#F6F8FB] px-3.5 py-2.5 text-xs text-[#102746] placeholder:text-[#66758A] lg:w-44 focus:border-[#1759B6] focus:outline-none"
         />
         <button
           type="submit"
           disabled={scanning}
-          className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#38BDF8] px-5 py-2.5 text-xs font-semibold text-[#0B111B] hover:bg-[#7DD3FC] disabled:opacity-60 whitespace-nowrap"
+          className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#1759B6] px-5 py-2.5 text-xs font-semibold text-white hover:bg-[#104592] disabled:opacity-60 whitespace-nowrap"
         >
           {scanning ? <><Loader2 className="h-3.5 w-3.5 animate-spin" /> Scanning...</> : <>Pin &amp; Audit <ArrowRight className="h-3.5 w-3.5" /></>}
         </button>
       </form>
-      {error && <div className="rounded-lg border border-[#F87171]/30 bg-[#2B171B] px-4 py-2.5 text-xs text-[#F87171]">{error}</div>}
+      {error && <div className="rounded-lg border border-[#D84B53]/30 bg-[#2B171B] px-4 py-2.5 text-xs text-[#D84B53]">{error}</div>}
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
         {/* Left: Pinned Sites List */}
         <div className="lg:col-span-3">
           <div className="panel overflow-hidden">
-            <div className="border-b border-[#91A0B7]/10 px-4 py-3 text-sm font-semibold text-[#F3F6FC] flex items-center gap-2">
-              <Shield className="h-4 w-4 text-[#8B7CFF]" /> Permanent Targets
+            <div className="border-b border-[#66758A]/10 px-4 py-3 text-sm font-semibold text-[#102746] flex items-center gap-2">
+              <Shield className="h-4 w-4 text-[#1759B6]" /> Permanent Targets
             </div>
-            <div className="divide-y divide-[#91A0B7]/10 max-h-[640px] overflow-y-auto">
+            <div className="divide-y divide-[#66758A]/10 max-h-[640px] overflow-y-auto">
               {(overview.sites || []).length === 0 && (
-                <div className="p-5 text-center text-xs text-[#91A0B7]">Pin your first website above to start permanent deep security tracking.</div>
+                <div className="p-5 text-center text-xs text-[#66758A]">Pin your first website above to start permanent deep security tracking.</div>
               )}
               {(overview.sites || []).map((s: any) => (
                 <button
                   key={s.id}
                   onClick={() => loadDossier(s.id)}
-                  className={`w-full p-3.5 text-left transition-colors ${selectedSiteId === s.id ? 'bg-[#182438]' : 'hover:bg-[#182438]/45'}`}
+                  className={`w-full p-3.5 text-left transition-colors ${selectedSiteId === s.id ? 'bg-[#EAF2FC]' : 'hover:bg-[#EAF2FC]/45'}`}
                 >
                   <div className="flex items-center justify-between gap-2">
-                    <span className="font-mono text-xs font-semibold text-[#F3F6FC] truncate">{s.host}</span>
-                    <span className="rounded bg-[#0D1422] px-1.5 py-0.5 font-mono text-[10px] text-[#35C6F4]">{s.security_grade}</span>
+                    <span className="font-mono text-xs font-semibold text-[#102746] truncate">{s.host}</span>
+                    <span className="rounded bg-[#F6F8FB] px-1.5 py-0.5 font-mono text-[10px] text-[#1759B6]">{s.security_grade}</span>
                   </div>
-                  <div className="mt-1.5 flex items-center justify-between font-mono text-[10px] text-[#91A0B7]">
+                  <div className="mt-1.5 flex items-center justify-between font-mono text-[10px] text-[#66758A]">
                     <span>{s.findings_count} findings</span>
                     <span>{s.events_count} moves</span>
                   </div>
                   <div className="mt-1.5 flex items-center justify-between">
                     <StatusBadge value={s.status} />
-                    <span className="font-mono text-[10px] text-[#91A0B7]">{formatRelativeTime(s.last_checked_at)}</span>
+                    <span className="font-mono text-[10px] text-[#66758A]">{formatRelativeTime(s.last_checked_at)}</span>
                   </div>
                 </button>
               ))}
@@ -255,7 +255,7 @@ export const SecuritySentinelPage: React.FC = () => {
             <EmptyState
               title="Select or pin a website for deep permanent analysis"
               description="Security Sentinel passively audits headers, cookies, CORS, mixed-content, SRI, and TLS, logs every single change over time, lets you submit feedback, and provides multiple solutions per issue."
-              icon={<Shield className="h-8 w-8 text-[#64748B]" />}
+              icon={<Shield className="h-8 w-8 text-[#66758A]" />}
             />
           )}
 
@@ -265,18 +265,18 @@ export const SecuritySentinelPage: React.FC = () => {
               <div className="panel p-5 flex flex-wrap items-center justify-between gap-4">
                 <div className="min-w-0">
                   <div className="flex flex-wrap items-center gap-3">
-                    <span className="font-mono text-base font-semibold text-[#F1F5F9]">{dossier.site.host}</span>
+                    <span className="font-mono text-base font-semibold text-[#102746]">{dossier.site.host}</span>
                     <StatusBadge value={dossier.site.status} />
-                    <span className="text-xs font-mono text-[#94A3B8]">
-                      Security Score: <strong className="text-[#F1F5F9]">{sentinel ? `${sentinel.security_score}/100` : '—'}</strong>
+                    <span className="text-xs font-mono text-[#66758A]">
+                      Security Score: <strong className="text-[#102746]">{sentinel ? `${sentinel.security_score}/100` : '—'}</strong>
                     </span>
                   </div>
-                  <div className="mt-1 font-mono text-xs text-[#64748B] truncate">{dossier.site.url}</div>
+                  <div className="mt-1 font-mono text-xs text-[#66758A] truncate">{dossier.site.url}</div>
                 </div>
                 <button
                   onClick={handleDeepScan}
                   disabled={scanning}
-                  className="inline-flex items-center gap-2 rounded-lg border border-[#94A3B8]/25 bg-[#1A2538] px-4 py-2 text-xs font-medium text-[#F1F5F9] hover:border-[#38BDF8] disabled:opacity-60"
+                  className="inline-flex items-center gap-2 rounded-lg border border-[#66758A]/25 bg-[#EAF2FC] px-4 py-2 text-xs font-medium text-[#102746] hover:border-[#1759B6] disabled:opacity-60"
                 >
                   <RefreshCw className={`h-3.5 w-3.5 ${scanning ? 'animate-spin' : ''}`} /> Run Deep Scan
                 </button>
@@ -289,30 +289,30 @@ export const SecuritySentinelPage: React.FC = () => {
                   style={{
                     borderLeftColor:
                       sentinel.overall_risk_level === 'critical'
-                        ? '#F87171'
+                        ? '#D84B53'
                         : sentinel.overall_risk_level === 'high'
-                        ? '#FACC15'
-                        : '#4ADE80',
+                        ? '#D99124'
+                        : '#17865B',
                   }}
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
-                    <span className="text-xs font-semibold text-[#94A3B8] uppercase tracking-wider">
+                    <span className="text-xs font-semibold text-[#66758A] uppercase tracking-wider">
                       Diagnostic Summary
                     </span>
                     <StatusBadge value={sentinel.overall_risk_level || 'low'} />
                   </div>
-                  <p className="text-sm font-medium leading-relaxed text-[#F1F5F9]">{sentinel.diagnosis_summary}</p>
+                  <p className="text-sm font-medium leading-relaxed text-[#102746]">{sentinel.diagnosis_summary}</p>
                   {sentinel.biggest_problem && (
-                    <div className="mt-5 grid grid-cols-1 gap-6 border-t border-[#94A3B8]/12 pt-4 md:grid-cols-2">
+                    <div className="mt-5 grid grid-cols-1 gap-6 border-t border-[#66758A]/12 pt-4 md:grid-cols-2">
                       <div>
-                        <div className="text-xs font-medium text-[#94A3B8]">What is the problem</div>
-                        <p className="mt-1.5 text-sm leading-relaxed text-[#E6EDF7]">{sentinel.biggest_problem.what_is_wrong}</p>
+                        <div className="text-xs font-medium text-[#66758A]">What is the problem</div>
+                        <p className="mt-1.5 text-sm leading-relaxed text-[#15243A]">{sentinel.biggest_problem.what_is_wrong}</p>
                       </div>
                       <div>
-                        <div className="text-xs font-medium text-[#94A3B8]">
-                          What is the risk <span className="font-mono text-[#F87171] ml-1">({sentinel.biggest_problem.risk_score}/100)</span>
+                        <div className="text-xs font-medium text-[#66758A]">
+                          What is the risk <span className="font-mono text-[#D84B53] ml-1">({sentinel.biggest_problem.risk_score}/100)</span>
                         </div>
-                        <p className="mt-1.5 text-sm leading-relaxed text-[#E6EDF7]">{sentinel.biggest_problem.risk_explanation}</p>
+                        <p className="mt-1.5 text-sm leading-relaxed text-[#15243A]">{sentinel.biggest_problem.risk_explanation}</p>
                       </div>
                     </div>
                   )}
@@ -320,7 +320,7 @@ export const SecuritySentinelPage: React.FC = () => {
               )}
 
               {/* Clean underline tabs */}
-              <div className="flex flex-wrap gap-6 border-b border-[#94A3B8]/14">
+              <div className="flex flex-wrap gap-6 border-b border-[#66758A]/14">
                 {[
                   { id: 'findings', label: `Findings (${findings.length})` },
                   { id: 'events', label: `Activity Log (${dossier.events?.length || 0})` },
@@ -333,8 +333,8 @@ export const SecuritySentinelPage: React.FC = () => {
                     onClick={() => setActiveTab(tab.id as any)}
                     className={`border-b-2 pb-3 text-sm font-medium transition-colors ${
                       activeTab === tab.id
-                        ? 'border-[#38BDF8] text-[#F1F5F9]'
-                        : 'border-transparent text-[#94A3B8] hover:text-[#F1F5F9]'
+                        ? 'border-[#1759B6] text-[#102746]'
+                        : 'border-transparent text-[#66758A] hover:text-[#102746]'
                     }`}
                   >
                     {tab.label}
@@ -346,12 +346,12 @@ export const SecuritySentinelPage: React.FC = () => {
               {activeTab === 'findings' && (
                 <div className="space-y-3">
                   {!sentinel && (
-                    <div className="panel p-5 text-xs text-[#91A0B7]">
-                      Click <strong className="text-[#35C6F4]">Run Deep Security Scan</strong> above to execute full passive cookie, CORS, mixed-content, SRI, header, and multi-solution analysis.
+                    <div className="panel p-5 text-xs text-[#66758A]">
+                      Click <strong className="text-[#1759B6]">Run Deep Security Scan</strong> above to execute full passive cookie, CORS, mixed-content, SRI, header, and multi-solution analysis.
                     </div>
                   )}
                   {sentinel && findings.length === 0 && (
-                    <div className="panel flex items-center gap-2 p-5 text-xs text-[#20C997] border-[#20C997]/25">
+                    <div className="panel flex items-center gap-2 p-5 text-xs text-[#17865B] border-[#17865B]/25">
                       <CheckCircle2 className="h-4 w-4" /> No passive security posture issues found on latest scan!
                     </div>
                   )}
@@ -366,55 +366,55 @@ export const SecuritySentinelPage: React.FC = () => {
                             setExpandedFinding(isOpen ? null : f.key);
                             setFbSolution(f.solutions?.[0]?.label || '');
                           }}
-                          className="flex w-full items-center justify-between gap-3 p-4 text-left hover:bg-[#182438]/40"
+                          className="flex w-full items-center justify-between gap-3 p-4 text-left hover:bg-[#EAF2FC]/40"
                         >
                           <div className="min-w-0 space-y-3 flex-1 pr-4">
                             <div className="flex flex-wrap items-center gap-2.5">
-                              <span className="text-sm font-semibold text-[#F1F5F9]">{f.title}</span>
+                              <span className="text-sm font-semibold text-[#102746]">{f.title}</span>
                               <StatusBadge value={f.severity} />
-                              <span className="font-mono text-xs text-[#94A3B8]">
+                              <span className="font-mono text-xs text-[#66758A]">
                                 Risk {f.risk_score ?? 50}/100
                               </span>
                               {latestFb && <StatusBadge value={latestFb.triage_status} />}
                             </div>
-                            <div className="space-y-1.5 text-xs leading-relaxed text-[#CBD5E1]">
+                            <div className="space-y-1.5 text-xs leading-relaxed text-[#334155]">
                               <div>
-                                <span className="font-medium text-[#94A3B8]">Problem: </span>
+                                <span className="font-medium text-[#66758A]">Problem: </span>
                                 {f.what_is_wrong || f.evidence}
                               </div>
                               <div>
-                                <span className="font-medium text-[#94A3B8]">Risk: </span>
+                                <span className="font-medium text-[#66758A]">Risk: </span>
                                 {f.risk_explanation || 'May weaken reliability or security.'}
                               </div>
                             </div>
                           </div>
-                          <div className="flex items-center gap-2 shrink-0 text-[11px] font-mono text-[#8B7CFF]">
+                          <div className="flex items-center gap-2 shrink-0 text-[11px] font-mono text-[#1759B6]">
                             <span>{f.solutions?.length || 0} solutions</span>
                             {isOpen ? <ChevronUp className="h-4 w-4" /> : <ChevronDown className="h-4 w-4" />}
                           </div>
                         </button>
 
                         {isOpen && (
-                          <div className="border-t border-[#91A0B7]/10 bg-[#0D1422]/60 p-4 space-y-4">
+                          <div className="border-t border-[#66758A]/10 bg-[#F6F8FB]/60 p-4 space-y-4">
                             {/* Multiple Solution Options */}
                             <div className="space-y-2.5">
-                              <div className="text-[11px] font-semibold uppercase tracking-wider text-[#20C997]">
+                              <div className="text-[11px] font-semibold uppercase tracking-wider text-[#17865B]">
                                 Recommended Solutions ({f.solutions?.length || 0} options)
                               </div>
                               {(f.solutions || []).map((sol: any, sIdx: number) => (
-                                <div key={sIdx} className="rounded-xl border border-[#20C997]/20 bg-[#121C2D] p-3.5">
+                                <div key={sIdx} className="rounded-xl border border-[#17865B]/20 bg-[#FFFFFF] p-3.5">
                                   <div className="flex items-center justify-between gap-2">
-                                    <span className="text-xs font-semibold text-[#F3F6FC]">{sol.label}</span>
-                                    <span className="rounded bg-[#20C997]/12 px-2 py-0.5 font-mono text-[10px] text-[#20C997]">Effort: {sol.effort}</span>
+                                    <span className="text-xs font-semibold text-[#102746]">{sol.label}</span>
+                                    <span className="rounded bg-[#17865B]/12 px-2 py-0.5 font-mono text-[10px] text-[#17865B]">Effort: {sol.effort}</span>
                                   </div>
-                                  <p className="mt-1 text-xs text-[#91A0B7]">{sol.steps}</p>
+                                  <p className="mt-1 text-xs text-[#66758A]">{sol.steps}</p>
                                   {sol.code && (
-                                    <div className="relative mt-2 rounded-lg border border-[#91A0B7]/15 bg-[#080D18] p-3 font-mono text-[11px] text-[#35C6F4] overflow-x-auto">
+                                    <div className="relative mt-2 rounded-lg border border-[#66758A]/15 bg-[#F6F8FB] p-3 font-mono text-[11px] text-[#1759B6] overflow-x-auto">
                                       <button
                                         onClick={() => copyCode(`${f.key}-${sIdx}`, sol.code)}
-                                        className="absolute right-2 top-2 inline-flex items-center gap-1 rounded bg-[#182438] px-2 py-0.5 text-[10px] text-[#F3F6FC] hover:text-[#35C6F4]"
+                                        className="absolute right-2 top-2 inline-flex items-center gap-1 rounded bg-[#EAF2FC] px-2 py-0.5 text-[10px] text-[#102746] hover:text-[#1759B6]"
                                       >
-                                        {copiedId === `${f.key}-${sIdx}` ? <Check className="h-3 w-3 text-[#20C997]" /> : <Copy className="h-3 w-3" />}
+                                        {copiedId === `${f.key}-${sIdx}` ? <Check className="h-3 w-3 text-[#17865B]" /> : <Copy className="h-3 w-3" />}
                                         {copiedId === `${f.key}-${sIdx}` ? 'Copied' : 'Copy'}
                                       </button>
                                       <pre className="pr-16 whitespace-pre-wrap">{sol.code}</pre>
@@ -425,23 +425,23 @@ export const SecuritySentinelPage: React.FC = () => {
                             </div>
 
                             {/* Inline Feedback & Triage Form */}
-                            <div className="rounded-xl border border-[#8B7CFF]/25 bg-[#121C2D] p-4 space-y-3">
+                            <div className="rounded-xl border border-[#1759B6]/25 bg-[#FFFFFF] p-4 space-y-3">
                               <div className="flex items-center justify-between">
-                                <span className="flex items-center gap-1.5 text-xs font-semibold text-[#F3F6FC]">
-                                  <MessageSquare className="h-3.5 w-3.5 text-[#8B7CFF]" /> Submit Feedback &amp; Triage Decision
+                                <span className="flex items-center gap-1.5 text-xs font-semibold text-[#102746]">
+                                  <MessageSquare className="h-3.5 w-3.5 text-[#1759B6]" /> Submit Feedback &amp; Triage Decision
                                 </span>
                                 <div className="flex gap-1.5">
                                   <button
                                     type="button"
                                     onClick={() => setFbRating('helpful')}
-                                    className={`inline-flex items-center gap-1 rounded-md border px-2 py-1 text-[10px] ${fbRating === 'helpful' ? 'border-[#20C997] bg-[#20C997]/15 text-[#20C997]' : 'border-[#91A0B7]/20 text-[#91A0B7]'}`}
+                                    className={`inline-flex items-center gap-1 rounded-md border px-2 py-1 text-[10px] ${fbRating === 'helpful' ? 'border-[#17865B] bg-[#17865B]/15 text-[#17865B]' : 'border-[#66758A]/20 text-[#66758A]'}`}
                                   >
                                     <ThumbsUp className="h-3 w-3" /> Helpful
                                   </button>
                                   <button
                                     type="button"
                                     onClick={() => setFbRating('needs_review')}
-                                    className={`rounded-md border px-2 py-1 text-[10px] ${fbRating === 'needs_review' ? 'border-[#F5B942] bg-[#F5B942]/15 text-[#F5B942]' : 'border-[#91A0B7]/20 text-[#91A0B7]'}`}
+                                    className={`rounded-md border px-2 py-1 text-[10px] ${fbRating === 'needs_review' ? 'border-[#D99124] bg-[#D99124]/15 text-[#D99124]' : 'border-[#66758A]/20 text-[#66758A]'}`}
                                   >
                                     Needs Review
                                   </button>
@@ -452,7 +452,7 @@ export const SecuritySentinelPage: React.FC = () => {
                                 <select
                                   value={fbStatus}
                                   onChange={(e) => setFbStatus(e.target.value)}
-                                  className="rounded-lg border border-[#91A0B7]/20 bg-[#0D1422] px-2.5 py-2 text-xs text-[#F3F6FC]"
+                                  className="rounded-lg border border-[#66758A]/20 bg-[#F6F8FB] px-2.5 py-2 text-xs text-[#102746]"
                                 >
                                   <option value="acknowledged">Acknowledged</option>
                                   <option value="resolved">Resolved (Fixed)</option>
@@ -462,7 +462,7 @@ export const SecuritySentinelPage: React.FC = () => {
                                 <select
                                   value={fbSolution}
                                   onChange={(e) => setFbSolution(e.target.value)}
-                                  className="rounded-lg border border-[#91A0B7]/20 bg-[#0D1422] px-2.5 py-2 text-xs text-[#F3F6FC]"
+                                  className="rounded-lg border border-[#66758A]/20 bg-[#F6F8FB] px-2.5 py-2 text-xs text-[#102746]"
                                 >
                                   <option value="">Chosen solution (optional)</option>
                                   {(f.solutions || []).map((sol: any) => (
@@ -476,22 +476,22 @@ export const SecuritySentinelPage: React.FC = () => {
                                 value={fbComment}
                                 onChange={(e) => setFbComment(e.target.value)}
                                 placeholder="Write your feedback, verification notes, or follow-up steps..."
-                                className="w-full rounded-lg border border-[#91A0B7]/20 bg-[#0D1422] p-2.5 text-xs text-[#F3F6FC] focus:border-[#8B7CFF] focus:outline-none"
+                                className="w-full rounded-lg border border-[#66758A]/20 bg-[#F6F8FB] p-2.5 text-xs text-[#102746] focus:border-[#1759B6] focus:outline-none"
                               />
                               <button
                                 onClick={() => handleSubmitFeedback(f)}
                                 disabled={fbSubmitting}
-                                className="rounded-lg bg-[#8B7CFF] px-3.5 py-1.5 text-xs font-semibold text-[#080D18] hover:bg-[#a195ff] disabled:opacity-60"
+                                className="rounded-lg bg-[#1759B6] px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-[#a195ff] disabled:opacity-60"
                               >
                                 {fbSubmitting ? 'Saving...' : 'Save Feedback to Log'}
                               </button>
 
                               {fbItems.length > 0 && (
-                                <div className="border-t border-[#91A0B7]/10 pt-2.5 space-y-1.5">
+                                <div className="border-t border-[#66758A]/10 pt-2.5 space-y-1.5">
                                   {fbItems.slice(0, 3).map((item) => (
-                                    <div key={item.id} className="text-[11px] text-[#91A0B7] flex flex-wrap items-center gap-2">
+                                    <div key={item.id} className="text-[11px] text-[#66758A] flex flex-wrap items-center gap-2">
                                       <StatusBadge value={item.triage_status} />
-                                      <span className="text-[#F3F6FC]">{item.comment || 'No comment'}</span>
+                                      <span className="text-[#102746]">{item.comment || 'No comment'}</span>
                                       <span className="font-mono text-[10px]">({item.author_email} · {formatRelativeTime(item.created_at)})</span>
                                     </div>
                                   ))}
@@ -511,13 +511,13 @@ export const SecuritySentinelPage: React.FC = () => {
                 <div className="panel p-5 space-y-4">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <div>
-                      <h3 className="text-sm font-semibold text-[#F3F6FC]">Permanent Change &amp; Event Log</h3>
-                      <p className="text-xs text-[#91A0B7]">Every status shift, security header change, latency spike, domain addition, and feedback entry.</p>
+                      <h3 className="text-sm font-semibold text-[#102746]">Permanent Change &amp; Event Log</h3>
+                      <p className="text-xs text-[#66758A]">Every status shift, security header change, latency spike, domain addition, and feedback entry.</p>
                     </div>
                     <select
                       value={eventFilter}
                       onChange={(e) => setEventFilter(e.target.value)}
-                      className="rounded-lg border border-[#91A0B7]/20 bg-[#0D1422] px-2.5 py-1.5 text-xs text-[#F3F6FC]"
+                      className="rounded-lg border border-[#66758A]/20 bg-[#F6F8FB] px-2.5 py-1.5 text-xs text-[#102746]"
                     >
                       <option value="">All Events</option>
                       <option value="security_change">Security Changes</option>
@@ -531,26 +531,26 @@ export const SecuritySentinelPage: React.FC = () => {
                   </div>
 
                   <div className="space-y-2 max-h-[480px] overflow-y-auto pr-1">
-                    {events.length === 0 && <div className="py-8 text-center text-xs text-[#91A0B7]">No events recorded for this filter yet.</div>}
+                    {events.length === 0 && <div className="py-8 text-center text-xs text-[#66758A]">No events recorded for this filter yet.</div>}
                     {events.map((ev) => (
-                      <div key={ev.id} className="rounded-lg border border-[#91A0B7]/12 bg-[#0D1422] p-3 text-xs">
+                      <div key={ev.id} className="rounded-lg border border-[#66758A]/12 bg-[#F6F8FB] p-3 text-xs">
                         <div className="flex flex-wrap items-center justify-between gap-2">
                           <div className="flex items-center gap-2">
-                            <GitCommitHorizontal className="h-3.5 w-3.5 text-[#8B7CFF]" />
-                            <span className="font-semibold text-[#F3F6FC]">{ev.title}</span>
+                            <GitCommitHorizontal className="h-3.5 w-3.5 text-[#1759B6]" />
+                            <span className="font-semibold text-[#102746]">{ev.title}</span>
                             <StatusBadge value={ev.severity} />
-                            <span className="rounded bg-[#182438] px-1.5 py-0.5 font-mono text-[9px] text-[#35C6F4]">{ev.event_type}</span>
+                            <span className="rounded bg-[#EAF2FC] px-1.5 py-0.5 font-mono text-[9px] text-[#1759B6]">{ev.event_type}</span>
                           </div>
-                          <span className="font-mono text-[10px] text-[#91A0B7] flex items-center gap-1">
+                          <span className="font-mono text-[10px] text-[#66758A] flex items-center gap-1">
                             <Clock className="h-2.5 w-2.5" /> {formatRelativeTime(ev.timestamp)}
                           </span>
                         </div>
-                        {ev.detail && <div className="mt-1 text-[11px] text-[#91A0B7]">{ev.detail}</div>}
+                        {ev.detail && <div className="mt-1 text-[11px] text-[#66758A]">{ev.detail}</div>}
                         {(ev.before_value || ev.after_value) && (
                           <div className="mt-1.5 flex items-center gap-2 font-mono text-[10px]">
-                            <span className="rounded bg-[#F06472]/12 px-1.5 py-0.5 text-[#F06472]">{ev.before_value ?? '—'}</span>
-                            <span className="text-[#91A0B7]">→</span>
-                            <span className="rounded bg-[#20C997]/12 px-1.5 py-0.5 text-[#20C997]">{ev.after_value ?? '—'}</span>
+                            <span className="rounded bg-[#D84B53]/12 px-1.5 py-0.5 text-[#D84B53]">{ev.before_value ?? '—'}</span>
+                            <span className="text-[#66758A]">→</span>
+                            <span className="rounded bg-[#17865B]/12 px-1.5 py-0.5 text-[#17865B]">{ev.after_value ?? '—'}</span>
                           </div>
                         )}
                       </div>
@@ -564,20 +564,20 @@ export const SecuritySentinelPage: React.FC = () => {
                 <div className="space-y-4">
                   <div className="panel p-5">
                     <div className="flex items-center gap-2 mb-3">
-                      <Cookie className="h-4 w-4 text-[#F5B942]" />
-                      <h3 className="text-sm font-semibold text-[#F3F6FC]">Cookie Security Flags ({sentinel?.cookies?.length || 0})</h3>
+                      <Cookie className="h-4 w-4 text-[#D99124]" />
+                      <h3 className="text-sm font-semibold text-[#102746]">Cookie Security Flags ({sentinel?.cookies?.length || 0})</h3>
                     </div>
                     {(sentinel?.cookies || []).length === 0 ? (
-                      <div className="text-xs text-[#20C997]">No Set-Cookie headers emitted by the landing response.</div>
+                      <div className="text-xs text-[#17865B]">No Set-Cookie headers emitted by the landing response.</div>
                     ) : (
                       <div className="space-y-2">
                         {sentinel.cookies.map((c: any, idx: number) => (
-                          <div key={idx} className="flex flex-wrap items-center justify-between gap-2 rounded-lg bg-[#0D1422] p-3 font-mono text-xs">
-                            <span className="text-[#F3F6FC] font-semibold">{c.name}</span>
+                          <div key={idx} className="flex flex-wrap items-center justify-between gap-2 rounded-lg bg-[#F6F8FB] p-3 font-mono text-xs">
+                            <span className="text-[#102746] font-semibold">{c.name}</span>
                             <div className="flex items-center gap-2 text-[10px]">
-                              <span className={c.secure ? 'text-[#20C997]' : 'text-[#F06472]'}>Secure:{String(c.secure)}</span>
-                              <span className={c.httponly ? 'text-[#20C997]' : 'text-[#F06472]'}>HttpOnly:{String(c.httponly)}</span>
-                              <span className={c.samesite !== 'missing' ? 'text-[#20C997]' : 'text-[#F5B942]'}>SameSite:{c.samesite}</span>
+                              <span className={c.secure ? 'text-[#17865B]' : 'text-[#D84B53]'}>Secure:{String(c.secure)}</span>
+                              <span className={c.httponly ? 'text-[#17865B]' : 'text-[#D84B53]'}>HttpOnly:{String(c.httponly)}</span>
+                              <span className={c.samesite !== 'missing' ? 'text-[#17865B]' : 'text-[#D99124]'}>SameSite:{c.samesite}</span>
                             </div>
                           </div>
                         ))}
@@ -587,38 +587,38 @@ export const SecuritySentinelPage: React.FC = () => {
 
                   <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
                     <div className="panel p-5">
-                      <h3 className="text-sm font-semibold text-[#F3F6FC] mb-2">CORS Posture</h3>
-                      <div className="space-y-1.5 font-mono text-xs text-[#91A0B7]">
-                        <div>Allow-Origin: <span className="text-[#F3F6FC]">{sentinel?.cors?.allow_origin || 'Not set (same-origin)'}</span></div>
-                        <div>Allow-Credentials: <span className="text-[#F3F6FC]">{sentinel?.cors?.allow_credentials || 'false'}</span></div>
+                      <h3 className="text-sm font-semibold text-[#102746] mb-2">CORS Posture</h3>
+                      <div className="space-y-1.5 font-mono text-xs text-[#66758A]">
+                        <div>Allow-Origin: <span className="text-[#102746]">{sentinel?.cors?.allow_origin || 'Not set (same-origin)'}</span></div>
+                        <div>Allow-Credentials: <span className="text-[#102746]">{sentinel?.cors?.allow_credentials || 'false'}</span></div>
                         <div>Status: <StatusBadge value={sentinel?.cors?.status || 'ok'} /></div>
                       </div>
                     </div>
 
                     <div className="panel p-5">
-                      <h3 className="text-sm font-semibold text-[#F3F6FC] mb-2">Subresource &amp; Form Hygiene</h3>
+                      <h3 className="text-sm font-semibold text-[#102746] mb-2">Subresource &amp; Form Hygiene</h3>
                       <div className="space-y-2 text-xs">
                         <div className="flex items-center justify-between">
-                          <span className="text-[#91A0B7]">Mixed-content HTTP assets</span>
-                          <span className={`font-mono font-semibold ${(sentinel?.mixed_content?.length || 0) > 0 ? 'text-[#F06472]' : 'text-[#20C997]'}`}>
+                          <span className="text-[#66758A]">Mixed-content HTTP assets</span>
+                          <span className={`font-mono font-semibold ${(sentinel?.mixed_content?.length || 0) > 0 ? 'text-[#D84B53]' : 'text-[#17865B]'}`}>
                             {sentinel?.mixed_content?.length || 0}
                           </span>
                         </div>
                         <div className="flex items-center justify-between">
-                          <span className="text-[#91A0B7]">External scripts missing SRI</span>
-                          <span className={`font-mono font-semibold ${(sentinel?.missing_sri?.length || 0) > 0 ? 'text-[#F5B942]' : 'text-[#20C997]'}`}>
+                          <span className="text-[#66758A]">External scripts missing SRI</span>
+                          <span className={`font-mono font-semibold ${(sentinel?.missing_sri?.length || 0) > 0 ? 'text-[#D99124]' : 'text-[#17865B]'}`}>
                             {sentinel?.missing_sri?.length || 0}
                           </span>
                         </div>
                         <div className="flex items-center justify-between">
-                          <span className="text-[#91A0B7]">Insecure HTTP form actions</span>
-                          <span className={`font-mono font-semibold ${(sentinel?.insecure_forms?.length || 0) > 0 ? 'text-[#F06472]' : 'text-[#20C997]'}`}>
+                          <span className="text-[#66758A]">Insecure HTTP form actions</span>
+                          <span className={`font-mono font-semibold ${(sentinel?.insecure_forms?.length || 0) > 0 ? 'text-[#D84B53]' : 'text-[#17865B]'}`}>
                             {sentinel?.insecure_forms?.length || 0}
                           </span>
                         </div>
                         <div className="flex items-center justify-between">
-                          <span className="text-[#91A0B7]">Inline JS event handlers</span>
-                          <span className="font-mono font-semibold text-[#35C6F4]">{sentinel?.inline_event_handlers || 0}</span>
+                          <span className="text-[#66758A]">Inline JS event handlers</span>
+                          <span className="font-mono font-semibold text-[#1759B6]">{sentinel?.inline_event_handlers || 0}</span>
                         </div>
                       </div>
                     </div>
@@ -629,22 +629,22 @@ export const SecuritySentinelPage: React.FC = () => {
               {/* Tab 4: Feedback History */}
               {activeTab === 'feedback' && (
                 <div className="panel p-5 space-y-3">
-                  <h3 className="text-sm font-semibold text-[#F3F6FC]">Consolidated Engineer Feedback &amp; Triage Log</h3>
+                  <h3 className="text-sm font-semibold text-[#102746]">Consolidated Engineer Feedback &amp; Triage Log</h3>
                   {feedbackList.length === 0 ? (
-                    <div className="py-8 text-center text-xs text-[#91A0B7]">No feedback submitted yet. Expand any finding to submit your feedback and choose a fix.</div>
+                    <div className="py-8 text-center text-xs text-[#66758A]">No feedback submitted yet. Expand any finding to submit your feedback and choose a fix.</div>
                   ) : (
                     feedbackList.map((f) => (
-                      <div key={f.id} className="rounded-xl border border-[#91A0B7]/12 bg-[#0D1422] p-3.5 text-xs">
+                      <div key={f.id} className="rounded-xl border border-[#66758A]/12 bg-[#F6F8FB] p-3.5 text-xs">
                         <div className="flex flex-wrap items-center justify-between gap-2">
-                          <span className="font-semibold text-[#F3F6FC]">{f.finding_title}</span>
+                          <span className="font-semibold text-[#102746]">{f.finding_title}</span>
                           <div className="flex items-center gap-2">
                             <StatusBadge value={f.triage_status} />
-                            <span className="font-mono text-[10px] text-[#91A0B7]">{formatRelativeTime(f.created_at)}</span>
+                            <span className="font-mono text-[10px] text-[#66758A]">{formatRelativeTime(f.created_at)}</span>
                           </div>
                         </div>
-                        {f.chosen_solution && <div className="mt-1 text-[11px] text-[#20C997]">Selected solution: {f.chosen_solution}</div>}
-                        {f.comment && <p className="mt-1 text-[#F3F6FC]/90">{f.comment}</p>}
-                        <div className="mt-1 font-mono text-[10px] text-[#91A0B7]">By {f.author_email} · Rating: {f.rating}</div>
+                        {f.chosen_solution && <div className="mt-1 text-[11px] text-[#17865B]">Selected solution: {f.chosen_solution}</div>}
+                        {f.comment && <p className="mt-1 text-[#102746]/90">{f.comment}</p>}
+                        <div className="mt-1 font-mono text-[10px] text-[#66758A]">By {f.author_email} · Rating: {f.rating}</div>
                       </div>
                     ))
                   )}
@@ -654,16 +654,16 @@ export const SecuritySentinelPage: React.FC = () => {
               {/* Tab 5: Live Trends */}
               {activeTab === 'trends' && (
                 <div className="panel p-5">
-                  <h3 className="text-sm font-semibold text-[#F3F6FC] mb-1">Continuous Live Latency Trend (ms)</h3>
-                  <p className="text-xs text-[#91A0B7] mb-3">Real HTTP probe samples recorded over time for {dossier.site.host}</p>
+                  <h3 className="text-sm font-semibold text-[#102746] mb-1">Continuous Live Latency Trend (ms)</h3>
+                  <p className="text-xs text-[#66758A] mb-3">Real HTTP probe samples recorded over time for {dossier.site.host}</p>
                   <div className="h-[260px]">
                     <ResponsiveContainer width="100%" height="100%">
                       <AreaChart data={samples}>
                         <CartesianGrid strokeDasharray="3 3" stroke="rgba(145,160,183,0.08)" />
-                        <XAxis dataKey="time" stroke="#91A0B7" fontSize={10} />
-                        <YAxis stroke="#91A0B7" fontSize={10} />
-                        <Tooltip contentStyle={{ backgroundColor: '#182438', border: '1px solid rgba(145,160,183,0.2)', borderRadius: 8, fontSize: 12 }} />
-                        <Area type="monotone" dataKey="latency_ms" name="Latency (ms)" stroke="#8B7CFF" fill="#8B7CFF" fillOpacity={0.2} strokeWidth={2} />
+                        <XAxis dataKey="time" stroke="#66758A" fontSize={10} />
+                        <YAxis stroke="#66758A" fontSize={10} />
+                        <Tooltip contentStyle={{ backgroundColor: '#EAF2FC', border: '1px solid rgba(145,160,183,0.2)', borderRadius: 8, fontSize: 12 }} />
+                        <Area type="monotone" dataKey="latency_ms" name="Latency (ms)" stroke="#1759B6" fill="#1759B6" fillOpacity={0.2} strokeWidth={2} />
                       </AreaChart>
                     </ResponsiveContainer>
                   </div>

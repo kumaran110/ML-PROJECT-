@@ -4,7 +4,7 @@ from __future__ import annotations
 from datetime import datetime, timezone
 
 from fastapi import APIRouter, Depends, HTTPException, Query, status
-from fastapi.responses import JSONResponse, PlainTextResponse
+from fastapi.responses import HTMLResponse, JSONResponse, PlainTextResponse
 from pydantic import BaseModel, Field
 from sqlalchemy.orm import Session
 
@@ -253,7 +253,7 @@ async def verify_assessment(
 @router.get("/assessments/{assessment_id}/report")
 def export_report(
     assessment_id: int,
-    format: str = Query("md", pattern="^(md|json)$"),
+    format: str = Query("md", pattern="^(md|json|html)$"),
     db: Session = Depends(get_db),
     _user=Depends(get_current_user),
 ):
@@ -268,6 +268,37 @@ def export_report(
             content={"assessment": _serialize_assessment(a), "report": a.report_json, "issues": issues, "verifications": verifs},
             headers={"Content-Disposition": f'attachment; filename="cascadeiq_resolve_{a.host}.json"'},
         )
+    if format == "html":
+        rep = a.report_json or {}
+        sc = rep.get("scores") or {}
+        rows_html = "".join(
+            f"<tr><td><strong>{i['severity'].upper()}</strong></td><td>{i['title']}</td><td>{i['category']}</td><td>{i['status']}</td><td>{i['priority_score']}</td></tr>"
+            for i in issues
+        )
+        html = f"""<!doctype html><html><head><meta charset='utf-8'><title>CASCADEIQ RESOLVE Report — {a.host}</title>
+<style>body{{font-family:Inter,system-ui,sans-serif;color:#15243A;background:#F6F8FB;margin:0;padding:40px}}
+.doc{{max-width:920px;margin:auto;background:#fff;border:1px solid #E2E8F0;border-radius:10px;padding:40px}}
+h1{{color:#102746;margin:0 0 8px}}h2{{color:#102746;border-bottom:1px solid #E2E8F0;padding-bottom:8px;margin-top:28px}}
+.grid{{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:18px 0}}
+.kpi{{border:1px solid #E2E8F0;border-radius:8px;padding:14px;background:#F6F8FB}}
+.kpi span{{font-size:11px;color:#66758A;display:block}}.kpi strong{{font-size:22px;color:#102746}}
+table{{width:100%;border-collapse:collapse;font-size:13px}}th,td{{text-align:left;padding:10px;border-bottom:1px solid #E2E8F0}}
+th{{background:#EAF2FC;color:#102746}}.note{{background:#EAF2FC;border-left:4px solid #1759B6;padding:12px 16px;font-size:13px;border-radius:4px}}
+@media print{{body{{background:#fff;padding:0}}.doc{{border:none}}button{{display:none}}}}</style></head>
+<body><div class='doc'><div style='display:flex;justify-content:space-between;align-items:center'>
+<div><h1>CASCADEIQ AI — Website Intelligence Report</h1><div style='color:#66758A;font-size:13px'>Target: {a.final_url} · Generated via CASCADEIQ RESOLVE™</div></div>
+<button onclick='window.print()' style='background:#1759B6;color:#fff;border:none;padding:10px 16px;border-radius:6px;cursor:pointer;font-weight:600'>Print / Save PDF</button></div>
+<div class='grid'><div class='kpi'><span>Health Score</span><strong>{a.health_score}/100</strong></div>
+<div class='kpi'><span>Security (Headers)</span><strong>{sc.get('security',0)}/100</strong></div>
+<div class='kpi'><span>Performance (HTTP)</span><strong>{sc.get('performance',0)}/100</strong></div>
+<div class='kpi'><span>SEO / UX</span><strong>{sc.get('seo',0)} / {sc.get('ux_accessibility',0)}</strong></div></div>
+<div class='note'><strong>Scope &amp; Limitations:</strong> {rep.get('disclaimer','')}</div>
+<h2>Prioritized Issues ({len(issues)})</h2>
+<table><thead><tr><th>Severity</th><th>Issue</th><th>Category</th><th>Status</th><th>Priority</th></tr></thead><tbody>{rows_html}</tbody></table>
+<h2>Strengths &amp; Weaknesses</h2><ul>{''.join(f'<li><strong>Strength:</strong> {s}</li>' for s in (rep.get('swot') or {}).get('strengths',[]))}{''.join(f'<li><strong>Weakness:</strong> {w}</li>' for w in (rep.get('swot') or {}).get('weaknesses',[]))}</ul>
+<h2>Untested / Inaccessible Controls</h2><ul>{''.join(f'<li><strong>{u["control"]}:</strong> {u["reason"]}</li>' for u in rep.get('untested_controls',[]))}</ul>
+</div></body></html>"""
+        return HTMLResponse(content=html)
     md = render_markdown_report(a.report_json or {}, issues, verifs)
     return PlainTextResponse(
         content=md,
