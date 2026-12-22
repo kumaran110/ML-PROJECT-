@@ -16,6 +16,7 @@ import { DatasetsPage } from './pages/DatasetsPage';
 import { SettingsPage } from './pages/SettingsPage';
 import { UrlAnalyzerPage } from './pages/UrlAnalyzerPage';
 import { SecuritySentinelPage } from './pages/SecuritySentinelPage';
+import { ResolvePage } from './pages/ResolvePage';
 
 const ProtectedRoutes: React.FC = () => {
   const { user, loading } = useAuth();
@@ -47,6 +48,7 @@ const ProtectedRoutes: React.FC = () => {
         <Route path="/settings" element={<SettingsPage />} />
         <Route path="/url-analyzer" element={<UrlAnalyzerPage />} />
         <Route path="/sentinel" element={<SecuritySentinelPage />} />
+        <Route path="/resolve" element={<ResolvePage />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </Layout>

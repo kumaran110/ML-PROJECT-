@@ -21,6 +21,7 @@ import {
   Crosshair,
   Globe,
   ShieldCheck,
+  CheckSquare,
 } from 'lucide-react';
 import { useAuth } from '../contexts/AuthContext';
 import { useApp } from '../contexts/AppContext';
@@ -39,6 +40,7 @@ const NAV_GROUPS: NavGroup[] = [
     items: [
       { to: '/', label: 'Overview', icon: <LayoutDashboard className="h-4 w-4" /> },
       { to: '/url-analyzer', label: 'Real-Time Analyzer', icon: <Globe className="h-4 w-4" /> },
+      { to: '/resolve', label: 'RESOLVE Engine', icon: <CheckSquare className="h-4 w-4" /> },
       { to: '/sentinel', label: 'Security Sentinel', icon: <ShieldCheck className="h-4 w-4" /> },
       { to: '/monitoring', label: 'Live Monitoring', icon: <Activity className="h-4 w-4" /> },
     ],

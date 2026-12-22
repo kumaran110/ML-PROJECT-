@@ -6,6 +6,9 @@ CASCADEIQ AI is an enterprise-grade predictive AIOps platform that detects abnor
 
 ## Key Capabilities
 
+- **CASCADEIQ RESOLVE (`/resolve`):** *Analyze. Understand. Improve. Verify.* — Full passive website assessment with OWASP-aligned security indicators, SWOT analysis, observable technology indicators, A–N remediation reports, **Solution A vs Solution B** comparisons, Guided/Assisted/Automated implementation modes, before-and-after verification runs, explicit untested-controls honesty matrix, and downloadable **Markdown / JSON** intelligence reports.
+- **Security Sentinel (`/sentinel`):** Permanent deep passive website audit (security headers, `Set-Cookie` flags, CORS posture, mixed-content, SRI, insecure forms, TLS), plain-English **Problem & Risk** explanations, multiple copyable solutions per finding, persistent change/move diff logging (`SiteEventLog`), and engineer feedback/triage (`FindingFeedback`).
+- **Real-Time Web Analyzer (`/url-analyzer`):** Paste any public URL for live multi-sample latency/jitter/P95 probes, crawling, ML anomaly/failure risk inference, 30-minute latency forecasting, copyable fixes, WebSocket updates, and real CSV telemetry export.
 - **Command Center Dashboard:** Fleet KPIs, latency vs. risk trend charts, service health distribution, critical incidents, and recent anomalies across `Development`, `Staging`, and `Production`.
 - **Live Monitoring (WebSockets):** Real-time telemetry streams covering CPU, memory, latency, RPS, error rate, network throughput, DB query latency, and uptime — with service comparison overlays and structured log tailing.
 - **Model A — Anomaly Detection:** Real **Isolation Forest** trained on engineered temporal features with per-metric robust z-score attribution.

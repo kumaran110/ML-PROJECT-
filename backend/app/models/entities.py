@@ -355,3 +355,63 @@ class FindingFeedback(Base):
     created_at = Column(DateTime(timezone=True), default=utcnow, index=True)
 
     site = relationship("MonitoredSite")
+
+
+class ResolveAssessment(Base):
+    __tablename__ = "resolve_assessments"
+
+    id = Column(Integer, primary_key=True, index=True)
+    site_id = Column(Integer, ForeignKey("monitored_sites.id", ondelete="SET NULL"), nullable=True)
+    url = Column(String(1024), nullable=False, index=True)
+    final_url = Column(String(1024), nullable=True)
+    host = Column(String(255), nullable=False, index=True)
+    overall_status = Column(String(30), default="degraded")
+    health_score = Column(Float, default=0.0)
+    risk_score = Column(Float, default=0.0)
+    security_score = Column(Float, default=0.0)
+    performance_score = Column(Float, default=0.0)
+    seo_score = Column(Float, default=0.0)
+    ux_score = Column(Float, default=0.0)
+    baseline_json = Column(JSON, default=dict)
+    report_json = Column(JSON, default=dict)
+    created_by = Column(String(255), default="admin@cascadeiq.ai")
+    created_at = Column(DateTime(timezone=True), default=utcnow, index=True)
+
+
+class ResolveIssue(Base):
+    __tablename__ = "resolve_issues"
+    __table_args__ = (Index("idx_resolve_issue_assessment", "assessment_id", "priority_score"),)
+
+    id = Column(Integer, primary_key=True, index=True)
+    assessment_id = Column(Integer, ForeignKey("resolve_assessments.id", ondelete="CASCADE"), nullable=False)
+    issue_key = Column(String(120), nullable=False, index=True)
+    category = Column(String(40), nullable=False, index=True)  # performance|security|ui_ux|seo|availability|technology
+    finding_state = Column(String(30), default="confirmed")  # confirmed|suspected|untested
+    observation_scope = Column(String(40), default="external_observable")
+    severity = Column(String(20), nullable=False, index=True)  # critical|high|medium|low
+    priority_bucket = Column(String(25), default="medium")  # critical|high|medium|long_term
+    priority_score = Column(Float, default=50.0)
+    title = Column(String(260), nullable=False)
+    location = Column(String(300), default="")
+    owasp_ref = Column(String(120), default="")
+    status = Column(String(40), default="recommended", index=True)  # recommended|awaiting_implementation|implemented|verification_passed|verification_failed|partially_resolved
+    details_json = Column(JSON, default=dict)
+    verification_result_json = Column(JSON, default=dict)
+    updated_at = Column(DateTime(timezone=True), default=utcnow)
+
+    assessment = relationship("ResolveAssessment")
+
+
+class ResolveVerificationRun(Base):
+    __tablename__ = "resolve_verification_runs"
+
+    id = Column(Integer, primary_key=True, index=True)
+    assessment_id = Column(Integer, ForeignKey("resolve_assessments.id", ondelete="CASCADE"), nullable=False, index=True)
+    baseline_metrics_json = Column(JSON, default=dict)
+    new_metrics_json = Column(JSON, default=dict)
+    deltas_json = Column(JSON, default=dict)
+    summary_json = Column(JSON, default=dict)
+    conditions_note = Column(Text, default="")
+    verified_at = Column(DateTime(timezone=True), default=utcnow, index=True)
+
+    assessment = relationship("ResolveAssessment")

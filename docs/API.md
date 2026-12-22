@@ -36,3 +36,16 @@ Interactive OpenAPI documentation is served automatically at **`/api/docs`** whe
 | Settings | `/api/settings` | GET | Bearer | Thresholds, scenarios, audit events |
 | Settings | `/api/settings/scenario` | POST | RBAC | Inject live cascading failure scenario |
 | Settings | `/api/settings/search` | GET | Bearer | Global quick-jump search |
+| URL Analyzer | `/api/url-analyzer/scan` | POST | Bearer | Live real-time website scan, ML inference & solutions |
+| URL Analyzer | `/api/url-analyzer/sites` | GET | Bearer | List live monitored websites |
+| URL Analyzer | `/api/url-analyzer/sites/{id}/probe` | POST | Bearer | Immediate live HTTP/DNS/ML probe |
+| URL Analyzer | `/api/url-analyzer/export-csv/{id}` | GET | Bearer | Download collected real telemetry CSV |
+| Sentinel | `/api/sentinel/pin` | POST | Bearer | Permanently pin URL & run deep passive security audit |
+| Sentinel | `/api/sentinel/sites/{id}` | GET | Bearer | Full dossier: plain-English problems, risks, solutions, events & feedback |
+| Sentinel | `/api/sentinel/sites/{id}/deep-scan` | POST | Bearer | Re-scan and log before → after change events |
+| Sentinel | `/api/sentinel/sites/{id}/feedback` | POST | Bearer | Persist triage feedback & chosen solution |
+| RESOLVE | `/api/resolve/analyze` | POST | Bearer | Run full CASCADEIQ RESOLVE assessment & baseline |
+| RESOLVE | `/api/resolve/assessments/{id}` | GET | Bearer | Load assessment, issues, solutions, SWOT & verifications |
+| RESOLVE | `/api/resolve/issues/{id}/status` | PATCH | Bearer | Update issue remediation lifecycle status |
+| RESOLVE | `/api/resolve/assessments/{id}/verify` | POST | Bearer | Re-run passive verification & compute before/after deltas |
+| RESOLVE | `/api/resolve/assessments/{id}/report` | GET | Bearer | Export Final Intelligence Report (`?format=md|json`) |

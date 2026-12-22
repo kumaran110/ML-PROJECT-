@@ -22,6 +22,7 @@ from backend.app.routers import (
     models,
     overview,
     predictions,
+    resolve,
     root_cause,
     sentinel,
     services,
@@ -87,6 +88,7 @@ for router in [
     settings_router.router,
     url_analyzer.router,
     sentinel.router,
+    resolve.router,
 ]:
     app.include_router(router, prefix=settings.API_PREFIX)
 
